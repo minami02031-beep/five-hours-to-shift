@@ -23,6 +23,7 @@
 <meta name="twitter:image" content="https://minami02031-beep.github.io/five-hours-to-shift/og-image.jpg">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <style>
 /* 이 페이지가 될 수 있는 것 셋:
    1) 노란 형광등 아래 2010년대 편의점 계산대 위 CCTV 관제 화면
@@ -2315,6 +2316,14 @@ window.__fiveHours = {
   HIDDEN_RULES: HIDDEN_RULES
 };
 })();
+</script>
+<script>
+/* PWA: 오프라인 실행·설치 지원 (게임 로직과 무관, 실패해도 게임에는 영향 없음) */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 </body>
 </html>

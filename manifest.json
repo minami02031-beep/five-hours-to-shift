@@ -1,0 +1,35 @@
+{
+  "id": "/five-hours-to-shift/",
+  "name": "교대까지 다섯 시간",
+  "short_name": "교대5시간",
+  "description": "새벽 2시부터 7시까지, 수칙을 어기면 교대는 오지 않습니다. 편의점 야간 근무 괴담 인터랙티브 호러. 엔딩 11종 + 히든 H.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/five-hours-to-shift/",
+  "scope": "/five-hours-to-shift/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d0f0e",
+  "theme_color": "#0d0f0e",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
