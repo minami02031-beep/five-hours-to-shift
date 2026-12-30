@@ -1,0 +1,2320 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0f0e">
+<title>교대까지 다섯 시간</title>
+<meta name="description" content="새벽 2시부터 7시까지, 수칙을 어기면 교대는 오지 않습니다. 엔딩 11종 + 히든 H.">
+<link rel="canonical" href="https://minami02031-beep.github.io/five-hours-to-shift/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="교대까지 다섯 시간">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://minami02031-beep.github.io/five-hours-to-shift/">
+<meta property="og:title" content="교대까지 다섯 시간 — 편의점 야간 근무 괴담">
+<meta property="og:description" content="새벽 2시부터 7시까지, 수칙을 어기면 교대는 오지 않습니다. 엔딩 11종 + 히든 H.">
+<meta property="og:image" content="https://minami02031-beep.github.io/five-hours-to-shift/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="불 켜진 편의점 안을 비추는 CCTV 화면 — 교대까지 다섯 시간">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="교대까지 다섯 시간 — 편의점 야간 근무 괴담">
+<meta name="twitter:description" content="새벽 2시부터 7시까지, 수칙을 어기면 교대는 오지 않습니다. 엔딩 11종 + 히든 H.">
+<meta name="twitter:image" content="https://minami02031-beep.github.io/five-hours-to-shift/og-image.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* 이 페이지가 될 수 있는 것 셋:
+   1) 노란 형광등 아래 2010년대 편의점 계산대 위 CCTV 관제 화면
+   2) 낡은 편의점 영수증·근무수칙 메모·민원 접수표 뭉치
+   3) 새벽 세 시 점포 안쪽, 젖은 발자국이 끊긴 유리문 앞
+   고른 것: 1번. 바탕은 꺼진 모니터의 검정(#0d0f0e), 글자와 선은 형광등의 연둣빛 노랑(#c8d6a0),
+   위험한 순간에만 탁한 빨강(#d94848). 화면은 CCTV 프레임이 먼저, 사건 카드는 그 아래,
+   종이 서류는 화면 위에 팝업으로 뜬다. */
+:root{
+  --bg:#0d0f0e; --panel:#131715; --panel2:#181d19; --line:#26302a; --line2:#34413a;
+  --ink:#dde3d2; --mut:#96a28f; --accent:#c8d6a0; --accent2:#9fb37a; --warn:#d94848; --warn-bg:#2a1414;
+  --paper:#e9e4d2; --paper-ink:#23211b;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans:'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --hand:'Nanum Pen', 'Gaegu', cursive;
+  --serif:'Hahmlet', Georgia, serif;
+  --title:'Do Hyeon', 'Pretendard', sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+body{min-height:100vh;font-size:15px;line-height:1.6;
+  background:radial-gradient(1100px 560px at 50% -8%, #161d18 0%, transparent 62%), var(--bg);}
+button{font:inherit;color:inherit;cursor:pointer}
+.scanlines{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.3;
+  background:repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px);}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:89;
+  background:radial-gradient(ellipse at center, transparent 56%, rgba(0,0,0,.42) 100%);}
+.wrap{max-width:1060px;margin:0 auto;padding:0 12px calc(30px + env(safe-area-inset-bottom));}
+
+/* ── header ─────────────────────────────── */
+.top{position:sticky;top:0;z-index:50;margin:0 -12px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background:rgba(13,15,14,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.logo{margin:0;font-family:var(--title);font-weight:400;font-size:20px;letter-spacing:.4px;
+  color:var(--accent);text-shadow:0 0 14px rgba(200,214,160,.28);white-space:nowrap;line-height:1.1}
+.top-actions{display:flex;gap:6px;flex:0 0 auto}
+.pill-row{display:flex;gap:6px;margin-top:8px;}
+.pill{min-height:44px;padding:0 11px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;
+  color:var(--ink);font-size:13px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;line-height:1}
+.pill b{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:12px}
+.pill:active{transform:scale(.97)}
+.pill[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+
+/* ── layout ─────────────────────────────── */
+.layout{display:block}
+.left{min-width:0}
+.right{min-width:0;margin-top:12px}
+
+/* ── cctv ───────────────────────────────── */
+.cctv{position:relative;margin-top:12px;border:1px solid var(--line2);border-radius:6px;overflow:hidden;
+  background:#050606;aspect-ratio:16/10;}
+.cctv img{display:block;width:100%;height:100%;object-fit:cover;filter:contrast(1.04) saturate(.94);}
+.cctv::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, transparent 24%, transparent 68%, rgba(0,0,0,.66) 100%);}
+.cctv-top,.cctv-bottom{position:absolute;left:0;right:0;display:flex;align-items:center;gap:6px;padding:8px 10px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.3px;color:#e7ecd9;text-shadow:0 1px 2px #000;
+  pointer-events:none;flex-wrap:nowrap;}
+.cctv-top{top:0}.cctv-bottom{bottom:0}
+.rec{display:inline-flex;align-items:center;gap:5px;color:#ffdada;font-weight:600}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 8px var(--warn);animation:blink 1.5s infinite}
+@keyframes blink{0%,58%{opacity:1}59%,100%{opacity:.12}}
+.camtag{opacity:.85}
+.clock{margin-left:auto;font-size:17px;font-weight:600;letter-spacing:.6px;color:var(--accent);text-shadow:0 1px 3px #000}
+.badge{background:rgba(8,10,9,.74);border:1px solid rgba(200,214,160,.28);padding:3px 7px;border-radius:3px;white-space:nowrap}
+.badge.dim{opacity:.72;margin-left:auto}
+.badge.one{color:#ffdada;border-color:rgba(217,72,72,.65)}
+
+/* ── hud ────────────────────────────────── */
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;}
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;
+  background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 10px;}
+.bar .lab{font-size:12px;color:var(--mut);white-space:nowrap}
+.track{height:8px;background:#0a0c0b;border-radius:4px;overflow:hidden;border:1px solid #1d241f}
+.track i{display:block;height:100%;width:70%;background:linear-gradient(90deg,#8fa96a,#c8d6a0);
+  transition:width .5s ease, background .3s ease;}
+.bar.s .track i{background:linear-gradient(90deg,#6f8fa6,#a8c6d6)}
+.bar .val{font-family:var(--mono);font-size:14px;font-weight:600;min-width:28px;text-align:right}
+.bar.low .track i{background:linear-gradient(90deg,#8c2b2b,#d94848)}
+.bar.low .val{color:var(--warn)}
+.altbar{width:100%;min-height:44px;margin-top:8px;border-radius:6px;border:1px dashed rgba(200,214,160,.45);
+  background:rgba(200,214,160,.05);color:var(--accent);font-size:13px;font-family:var(--mono);}
+.altbar:active{background:rgba(200,214,160,.15)}
+.invbox{margin-top:8px}
+.invbtn{width:100%;min-height:46px;display:flex;align-items:center;gap:6px;padding:0 12px;
+  background:var(--panel);border:1px solid var(--line2);border-radius:6px;font-size:14px;text-align:left;}
+.invbtn b{color:var(--accent);font-weight:600}
+.invbtn .clue-mini{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--mut);white-space:nowrap}
+.invbtn .car{color:var(--accent);font-size:12px;margin-left:4px}
+.invbtn:active{background:var(--panel2)}
+
+/* ── scene ──────────────────────────────── */
+.scene{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 14px 18px;}
+.scene-kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.6px;color:var(--accent)}
+.scene-title{margin:5px 0 11px;font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.2px;color:#eef2e3;word-break:keep-all}
+.scene-body p{margin:0 0 9px;font-size:15.5px;line-height:1.72;color:#d5dcc9;word-break:keep-all}
+.scene-body b{color:#f2f5e9;font-weight:600}
+.hl{display:inline;color:var(--accent);background:rgba(200,214,160,.09);padding:1px 5px;border-radius:3px;
+  font-family:var(--hand);font-size:1.1em;line-height:1.3}
+.rule-line{margin:6px 0 10px;padding:9px 10px;border:1px dashed rgba(200,214,160,.38);border-radius:5px;
+  font-size:13.5px;color:var(--accent);background:rgba(200,214,160,.05);line-height:1.6;word-break:keep-all}
+.rule-line.secret{border-style:dotted;border-color:rgba(200,214,160,.62);background:rgba(200,214,160,.08)}
+.note-banner{margin:10px 0 12px;padding:10px 11px;border-radius:5px;background:var(--warn-bg);
+  border:1px solid rgba(217,72,72,.45);color:#f0c9c9;font-size:14px;line-height:1.6;word-break:keep-all}
+.mini-roster{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;}
+.mini-roster span{display:block;padding:8px 6px;border:1px solid var(--line2);border-radius:4px;background:#0f1311;
+  font-size:11.5px;color:var(--mut);text-align:center;line-height:1.35}
+.mini-roster b{display:block;font-size:15px;color:#e9edde;font-weight:600}
+.wall-note{margin:10px 0 12px;padding:11px 12px;border-radius:5px;border:1px solid var(--accent);
+  background:rgba(200,214,160,.08)}
+.wall-note .wn-label{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:var(--accent);margin-bottom:4px}
+.wall-note p{margin:0;font-family:var(--hand);font-size:20px;line-height:1.45;color:#f3f6e8;word-break:keep-all}
+
+.doc-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.doc-chip{min-height:44px;padding:0 12px;border-radius:5px;border:1px dashed rgba(200,214,160,.45);
+  background:rgba(200,214,160,.05);color:var(--accent);font-size:13px;display:inline-flex;align-items:center;gap:6px;text-align:left}
+.doc-chip::before{content:"문서";font-family:var(--mono);font-size:10px;letter-spacing:.4px;padding:1px 4px;
+  border:1px solid rgba(200,214,160,.45);border-radius:2px;opacity:.85}
+.doc-chip:active{background:rgba(200,214,160,.15)}
+
+.choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.choice{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;min-height:54px;padding:11px 12px;
+  border-radius:6px;border:1px solid var(--line2);background:linear-gradient(180deg,#171c18,#121613);
+  color:var(--ink);font-size:15px;line-height:1.45;transition:border-color .15s, background .15s, transform .05s}
+.choice:hover{border-color:rgba(200,214,160,.55)}
+.choice:active{transform:scale(.992);background:#1a201b}
+.choice .num{flex:0 0 auto;width:26px;height:26px;border-radius:4px;border:1px solid rgba(200,214,160,.42);
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12.5px;color:var(--accent);margin-top:1px}
+.choice .ct{display:flex;flex-direction:column;gap:2px;min-width:0}
+.choice .ct b{font-weight:600;color:#eef2e3;font-size:15px;word-break:keep-all}
+.choice .ct em{font-style:normal;font-size:12.5px;color:var(--mut);line-height:1.5;word-break:keep-all}
+.choice[disabled]{opacity:.4}
+.choice.single{margin-top:6px;justify-content:center;text-align:center;border-color:var(--warn);background:rgba(217,72,72,.12)}
+.choice.single .ct b{color:#f5d9d9}
+.kbd-hint{display:none;margin:10px 2px 0;font-size:12px;color:var(--mut);font-family:var(--mono)}
+
+/* ── memo input / clue card ─────────────── */
+.paper .cluecard, .cluecard{background:var(--paper);color:var(--paper-ink);border-radius:4px;padding:14px 14px;margin-top:12px;
+  box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.doc-kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.4px;color:#6d675a;margin-bottom:8px}
+.clue-list{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:5px}
+.clue-list li{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;border-bottom:1px dashed #b5ae9c;padding-bottom:5px}
+.clue-list li b{font-family:var(--mono);font-size:11.5px}
+.clue-list li.ok b{color:#2f6a3c}
+.clue-list li.no b{color:#b32626}
+.memo-box{margin-top:12px;padding:12px;border-radius:6px;border:1px solid var(--accent);background:rgba(200,214,160,.06)}
+.memo-label{display:block;font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.4px;margin-bottom:6px}
+.memo-input{width:100%;min-height:88px;resize:vertical;background:#0e1210;border:1px solid var(--line2);border-radius:5px;
+  color:#eef2e3;padding:10px;font-family:var(--hand);font-size:20px;line-height:1.55}
+.memo-input::placeholder{color:#5c665c;font-size:16px}
+.memo-input:focus{outline:none;border-color:var(--accent)}
+.memo-err{margin-top:6px;font-size:12.5px;color:var(--warn)}
+.btn-primary{width:100%;min-height:50px;margin-top:10px;border-radius:6px;border:1px solid var(--accent);
+  background:rgba(200,214,160,.16);color:var(--accent);font-size:15.5px;font-weight:600}
+.btn-primary:active{background:rgba(200,214,160,.28)}
+.btn-ghost{width:100%;min-height:46px;margin-top:8px;border-radius:6px;border:1px solid var(--line2);
+  background:transparent;color:var(--mut);font-size:14px}
+.btn-danger{width:100%;min-height:50px;margin-top:10px;border-radius:6px;border:1px solid rgba(217,72,72,.7);
+  background:rgba(217,72,72,.16);color:#f3c9c9;font-size:15px;font-weight:600}
+
+/* ── endings ────────────────────────────── */
+.ecard{margin-top:14px;padding:13px 14px;border-radius:6px;border:1px solid var(--line2);background:#101412;
+  font-size:14px;line-height:1.6}
+.ecard p{margin:4px 0 0;word-break:keep-all}
+.ec-head{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.4px;margin-bottom:6px}
+.ec-foot{font-family:var(--mono);font-size:11px;color:var(--mut);margin-top:8px}
+.ecard .stars{color:var(--accent);font-size:18px;letter-spacing:3px}
+.ecard .amt{font-family:var(--mono);font-size:27px;font-weight:700;color:var(--accent);line-height:1.3}
+.ecard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:8px 0 0;font-size:13px}
+.ecard dt{color:var(--mut);white-space:nowrap}
+.ecard dd{margin:0;color:#d5dcc9}
+.ecard .saved-rule{font-family:var(--hand);font-size:22px;line-height:1.45;color:#f3f6e8;margin:2px 0 0;word-break:keep-all}
+.ecard .saved-rule span{font-family:var(--mono);font-size:14px;color:var(--accent);margin-right:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-family:var(--mono);font-size:17px;color:var(--accent)}
+.stat span{font-size:11px;color:var(--mut)}
+.dex-line{margin:10px 2px 0;font-size:12.5px;color:var(--mut);line-height:1.6;word-break:keep-all}
+.disqual{margin:14px 0 14px;padding:14px;border:1px solid rgba(217,72,72,.65);background:var(--warn-bg);
+  border-radius:6px;font-size:16px;line-height:1.75;color:#f5d6d6;font-weight:600;word-break:keep-all}
+
+/* ── overlays / sheets ──────────────────── */
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(4,6,5,.8);display:flex;align-items:flex-end;justify-content:center}
+.overlay[hidden]{display:none}
+.sheet{width:100%;max-width:600px;max-height:88vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--panel);border:1px solid var(--line2);border-bottom:none;border-radius:14px 14px 0 0;
+  padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.65);
+  animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.sheet-title{margin:0;font-size:17px;font-weight:700;color:var(--accent)}
+.closebtn{min-height:44px;border-radius:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--ink);font-size:13.5px;padding:0 14px}
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rules li{display:flex;gap:10px;padding:10px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;
+  font-size:14.5px;line-height:1.6;color:#d5dcc9;word-break:keep-all}
+.rules li .rn{font-family:var(--mono);color:var(--accent);font-weight:600;flex:0 0 auto}
+.rules li.polite{border-style:dashed;border-color:rgba(200,214,160,.5);background:rgba(200,214,160,.07);color:#e6edd3;font-size:13.5px}
+.polite-note{font-size:11.5px;color:var(--mut);margin:8px 2px 0;line-height:1.5}
+.hr-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 2px 0}
+.hr-title{font-family:var(--mono);font-size:11.5px;letter-spacing:.5px;color:var(--accent)}
+.hr-count{font-family:var(--mono);font-size:11.5px;color:var(--mut)}
+.hr-sec .polite-note{margin:3px 2px 8px}
+.rules li.hr{border-style:dotted}
+.rules li.hr .rn{font-size:11px;letter-spacing:.2px;padding-top:3px;white-space:nowrap;min-width:44px}
+.rules li.hr.locked{opacity:.55;color:var(--mut)}
+.pill-div{color:var(--mut);margin:0 1px}
+.rule7-note{margin-top:10px;padding:12px;border-radius:6px;border:1px solid var(--accent);background:rgba(200,214,160,.1)}
+.rule7-note .r7-cap{display:block;font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.5px;margin-bottom:4px}
+.rule7-note p{margin:0;font-family:var(--hand);font-size:20px;line-height:1.5;color:#f3f6e8;word-break:keep-all}
+.paper .rule7-note{background:rgba(0,0,0,.05);border-color:#8d887a}
+.paper .rule7-note .r7-cap{color:#6d675a}
+.paper .rule7-note p{color:#1f1d18}
+
+.inv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inv-item{min-height:58px;text-align:left;padding:10px 10px;border-radius:6px;border:1px solid var(--line2);
+  background:var(--panel2);font-size:13.5px;line-height:1.4;display:flex;flex-direction:column;gap:3px;word-break:keep-all}
+.inv-item small{font-family:var(--mono);font-size:10.5px;color:var(--mut);letter-spacing:.3px}
+.inv-item.clue{border-color:rgba(200,214,160,.6)}
+.inv-item.clue small{color:var(--accent)}
+.inv-empty{padding:18px 4px;color:var(--mut);font-size:14px;text-align:center}
+
+.dex-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dex-card{padding:10px 11px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);min-height:88px}
+.dex-card .dx-id{font-family:var(--mono);font-size:10.5px;color:var(--accent);letter-spacing:.5px}
+.dex-card .dx-name{margin:2px 0 3px;font-size:14.5px;font-weight:600;color:#eef2e3}
+.dex-card .dx-hint{font-size:11.5px;color:var(--mut);line-height:1.5;word-break:keep-all}
+.dex-card.locked{opacity:.72}
+.dex-card.locked .dx-name{color:var(--mut)}
+.dex-card.hidden-ending{border-style:dashed;border-color:rgba(217,72,72,.5)}
+.dex-foot{margin-top:12px;font-size:12.5px;color:var(--mut);line-height:1.65;word-break:keep-all}
+.confirm-text{margin:0 0 6px;font-size:15px;line-height:1.65;color:#d5dcc9;word-break:keep-all}
+.confirm-sub{margin:0;font-size:12.5px;color:var(--mut)}
+
+/* ── paper docs ─────────────────────────── */
+.doc-sheet{background:var(--panel);border-color:var(--line)}
+.paper{font-family:var(--sans);background:var(--paper);color:var(--paper-ink);border-radius:4px;padding:16px 14px;
+  line-height:1.65;box-shadow:0 12px 30px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.paper h3{margin:0 0 10px}
+.pencil{margin:10px 0 0;font-family:var(--hand);font-size:16px;color:#3d4f6b;line-height:1.45;word-break:keep-all}
+.memo-paper{background:#e7e0cb}
+.scrawl-title{font-family:'Gaegu',var(--hand);font-size:27px;color:#1d1b17;letter-spacing:1px;font-weight:700}
+.rules-scrawl{margin:0;padding-left:22px;font-family:'Gaegu',var(--hand);font-size:18.5px;line-height:1.55;color:#1f1d18}
+.rules-scrawl li{margin-bottom:8px;padding-left:2px}
+.rules-scrawl li.polite{font-family:var(--sans);font-size:12.5px;line-height:1.6;color:#25406b;background:rgba(60,100,160,.09);
+  padding:6px 7px;border-radius:3px;margin-left:-16px;list-style-position:inside}
+.roster-paper{background:#e6e2d4}
+table.roster{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
+table.roster th, table.roster td{border:1px solid #9b9484;padding:5px 1px;text-align:center;word-break:keep-all}
+table.roster thead th{background:#d7d2c1;font-weight:600}
+table.roster tbody th{width:52px;background:#ddd8c8;font-size:10px;line-height:1.25}
+.redacted{position:relative;display:inline-block;color:#6f6858;font-size:11px;font-weight:700;line-height:1.2;padding:1px 0}
+.redacted::after{content:"";position:absolute;left:-4px;right:-4px;top:0;bottom:0;
+  background:repeating-linear-gradient(104deg,rgba(22,19,15,.96) 0 2px,rgba(30,25,20,.52) 2px 4px,rgba(22,19,15,.9) 4px 7px);
+  opacity:.72;border-radius:2px;transform:rotate(-2deg)}
+.margin-note{margin-top:12px;font-family:var(--hand);font-size:19px;line-height:1.35;color:#b32626;transform:rotate(-1.2deg);padding-left:6px}
+.receipt{font-family:var(--mono);background:#f2efe4;font-size:12.5px;line-height:1.75;color:#24231f;padding:16px 13px}
+.rc-center{text-align:center}
+.rc-line{border-top:1px dashed #8d887a;margin:7px 0;height:0}
+.rc-row{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:6px;font-size:11.5px}
+.rc-row.dim{opacity:.55}
+.rc-small{font-size:10.5px;color:#6e6a5e;text-align:center;margin-top:4px}
+.rc-red{margin-top:10px;font-family:var(--hand);font-size:17px;color:#b32626;line-height:1.4}
+.rc-quote{margin:8px 0;font-family:var(--sans);font-size:14px;font-weight:600}
+.form-title{font-size:19px;letter-spacing:3px;text-align:center;border-bottom:2px solid #2b2823;padding-bottom:8px}
+table.form{width:100%;border-collapse:collapse;font-size:13px}
+table.form th{width:82px;text-align:left;vertical-align:top;background:#dcd7c6;border:1px solid #a9a392;padding:6px 7px;
+  font-weight:600;font-size:12px;white-space:nowrap}
+table.form td{border:1px solid #a9a392;padding:6px 8px;vertical-align:top;word-break:keep-all}
+table.form td.red{color:#b32626}
+.stamp{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:2px solid #b32626;
+  color:#b32626;border-radius:50%;font-size:11px;font-weight:700;transform:rotate(-12deg);margin-left:8px;opacity:.85;vertical-align:middle}
+.red-hand{font-family:var(--hand);font-size:19px;color:#b32626}
+.barcode{height:34px;margin-top:12px;
+  background:repeating-linear-gradient(90deg,#1e1c18 0 2px,#f2efe4 2px 4px,#1e1c18 4px 5px,#f2efe4 5px 8px,#1e1c18 8px 11px,#f2efe4 11px 13px)}
+.bc-num{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-align:center;margin-top:3px}
+.news-paper{font-family:var(--serif);background:#e8e3d1;
+  clip-path:polygon(0 0,100% 0,100% 86%,95% 90%,100% 94%,100% 100%,0 100%);padding-bottom:28px}
+.news-mast{font-family:var(--sans);font-size:10.5px;letter-spacing:1px;border-bottom:1px solid #555;padding-bottom:5px;margin-bottom:8px}
+.news-head{font-size:21px;line-height:1.3;font-weight:800;margin-bottom:4px}
+.news-sub{font-size:13px;margin:0 0 8px;color:#444}
+.news-body{font-size:12.5px;line-height:1.65;margin:0 0 8px;text-align:justify;word-break:keep-all}
+.news-photo{border:1px solid #777;background:#d4cfbc;font-family:var(--sans);font-size:11px;padding:18px 6px;text-align:center;color:#555}
+.note-paper{background:#e8e3cf}
+.handwrite{font-family:var(--hand);font-size:22px;line-height:1.45;color:#1f1e1a}
+.handwrite.big{font-size:36px;letter-spacing:2px;margin:6px 0}
+.handwrite.small{font-size:17px}
+.corner-num{position:absolute;right:12px;bottom:8px;font-family:'Gaegu',var(--hand);font-size:30px;color:#b32626;transform:rotate(6deg);opacity:.8}
+.badge-mock{display:inline-flex;flex-direction:column;gap:2px;border:1px solid #8d887a;border-radius:4px;padding:8px 14px;background:#ded9c8;margin-bottom:4px}
+.badge-mock b{font-size:18px;letter-spacing:2px;color:#1f1e1a}
+.badge-mock span{font-size:11px;color:#6d675a;font-family:var(--mono)}
+
+/* ── toasts ─────────────────────────────── */
+.toasts{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom));z-index:95;
+  display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;padding:0 12px}
+.toast{padding:8px 13px;border-radius:999px;background:rgba(12,15,13,.95);border:1px solid var(--line2);
+  font-size:13px;color:var(--ink);box-shadow:0 4px 16px rgba(0,0,0,.55);max-width:100%;animation:tin .2s ease-out;word-break:keep-all}
+.toast.neg{border-color:rgba(217,72,72,.6);color:#f3c9c9}
+.toast.pos{border-color:rgba(200,214,160,.6);color:var(--accent)}
+@keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+/* ── wide ───────────────────────────────── */
+@media (min-width:840px){
+  .layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:20px;align-items:start}
+  .left{position:sticky;top:116px}
+  .right{margin-top:12px}
+  .kbd-hint{display:block}
+  .scene{padding:20px 20px 22px}
+  .overlay{align-items:center;padding:20px}
+  .sheet{border-bottom:1px solid var(--line2);border-radius:12px;max-height:84vh;padding-bottom:18px}
+}
+/* ── footer ─────────────────────────────── */
+.site-foot{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  margin-top:28px;padding:14px 0 4px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+.foot-btn{min-height:40px;padding:0 14px;border:1px solid var(--line2);background:var(--panel);border-radius:999px;
+  color:var(--mut);font-size:12.5px;line-height:1}
+.foot-btn:active{transform:scale(.97)}
+.foot-credit{letter-spacing:.2px;opacity:.8}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+</style>
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="top-row">
+      <h1 class="logo">교대까지 다섯 시간</h1>
+      <div class="top-actions">
+        <button id="btnSound" class="pill" type="button" aria-pressed="false">소리 켜기</button>
+        <button id="btnReset" class="pill" type="button">처음부터</button>
+      </div>
+    </div>
+    <div class="pill-row">
+      <button id="btnRules" class="pill" type="button">근무수칙 <b id="rulesCount">0/6</b><span class="pill-div">·</span>숨은 <b id="hiddenCount">0/3</b></button>
+      <button id="btnDex" class="pill" type="button">도감 <b id="dexCount">0/11</b></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div class="left">
+      <section class="cctv" aria-label="CCTV 화면">
+        <img id="camImg" src="img/store_wide.webp" alt="자정, 불 켜진 편의점 안을 비추는 CCTV 화면">
+        <div class="cctv-top">
+          <span class="rec"><i></i>REC</span>
+          <span class="camtag">CAM 02</span>
+          <span class="clock" id="cctvClock">00:13:00</span>
+        </div>
+        <div class="cctv-bottom">
+          <span class="badge" id="custBadge">손님 0명</span>
+          <span class="badge" id="locBadge">카운터</span>
+          <span class="badge dim">교대 08:00</span>
+        </div>
+      </section>
+
+      <section class="hud" aria-label="상태">
+        <div class="bar m" id="barMBox"><span class="lab">정신력</span><div class="track"><i id="barM"></i></div><span class="val" id="valM">70</span></div>
+        <div class="bar s" id="barSBox"><span class="lab">체력</span><div class="track"><i id="barS"></i></div><span class="val" id="valS">80</span></div>
+      </section>
+
+      <button id="btnAlt" class="altbar" type="button" hidden>다른 각도 보기</button>
+
+      <section class="invbox">
+        <button id="btnInv" class="invbtn" type="button" aria-label="소지품 펼치기">
+          소지품 <b id="invCount">0개</b>
+          <span id="clueTxt" class="clue-mini">단서 0/3</span>
+          <span class="car" aria-hidden="true">▾</span>
+        </button>
+      </section>
+    </div>
+
+    <main class="right">
+      <article class="scene" id="scene" aria-live="polite"></article>
+      <p class="kbd-hint" id="kbdHint"></p>
+    </main>
+  </div>
+
+  <footer class="site-foot">
+    <button id="btnShare" class="foot-btn" type="button">링크 공유</button>
+    <span class="foot-credit">교대까지 다섯 시간 · 편의점 야간 근무 괴담</span>
+  </footer>
+</div>
+
+<!-- 근무수칙 -->
+<div class="overlay" id="ovRules" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="근무수칙">
+    <div class="sheet-head"><h2 class="sheet-title">근무수칙</h2><button class="closebtn" type="button" data-close>닫기</button></div>
+    <div id="rulesBody"></div>
+  </div>
+</div>
+
+<!-- 소지품 -->
+<div class="overlay" id="ovInv" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="소지품">
+    <div class="sheet-head"><h2 class="sheet-title">소지품</h2><button class="closebtn" type="button" data-close>닫기</button></div>
+    <div id="invBody"></div>
+  </div>
+</div>
+
+<!-- 도감 -->
+<div class="overlay" id="ovDex" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="엔딩 도감">
+    <div class="sheet-head"><h2 class="sheet-title">엔딩 도감</h2><button class="closebtn" type="button" data-close>닫기</button></div>
+    <div id="dexBody"></div>
+  </div>
+</div>
+
+<!-- 문서 -->
+<div class="overlay" id="ovDoc" hidden>
+  <div class="sheet doc-sheet" role="dialog" aria-modal="true" aria-label="문서">
+    <div class="sheet-head"><h2 class="sheet-title" id="docTitle">문서</h2><button class="closebtn" type="button" data-close>닫기</button></div>
+    <div id="docBody"></div>
+  </div>
+</div>
+
+<!-- 처음부터 확인 -->
+<div class="overlay" id="ovConfirm" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="처음부터">
+    <div class="sheet-head"><h2 class="sheet-title">처음부터</h2><button class="closebtn" type="button" data-close>취소</button></div>
+    <p class="confirm-text">지금 판을 처음으로 돌릴까요?</p>
+    <p class="confirm-sub">모으던 단서와 소지품은 사라집니다. 모은 엔딩 도감과 내가 쓴 7번 수칙은 남습니다.</p>
+    <button class="btn-danger" id="btnResetYes" type="button">처음부터 다시</button>
+    <button class="btn-ghost" type="button" data-close>취소</button>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ══════════ 저장 키 (개별 키 · 로드 시 절대 덮어쓰지 않는다) ══════════ */
+var KEY_E = 'five_hours_endings';
+var KEY_R7 = 'five_hours_rule7';
+var KEY_RUNS = 'five_hours_runs';
+
+function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ window.localStorage.setItem(k,v); }catch(e){} }
+function readEndings(){
+  try{ var a = JSON.parse(lsGet(KEY_E) || '[]'); return Array.isArray(a) ? a.filter(function(x){return typeof x === 'string';}) : []; }
+  catch(e){ return []; }
+}
+function readRuns(){ var n = parseInt(lsGet(KEY_RUNS) || '0', 10); return isNaN(n) || n < 0 ? 0 : n; }
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function $(id){ return document.getElementById(id); }
+function clamp(v){ return Math.max(0, Math.min(100, v)); }
+
+/* ══════════ 규칙 · 아이템 · 문서 ══════════ */
+var RULES = [
+  '냉장고 문이 열려 있으면 닫기 전에 맨 아래 칸부터 센다. 개수가 어제랑 같으면 그냥 닫아라.',
+  '입구 종이 울렸는데 문밖에 아무도 없으면, 우산꽂이도 발자국도 건드리지 마라. 카운터 앞에서 끊기면 그대로 둬라.',
+  '혼자 출력된 영수증은 소리 내어 읽지 마라. 사번 칸에 네 이름이 있어도, 전화로 이름을 물어도 대답하지 마라.',
+  '창고 문틈으로 불이 새어 나와도 노크하지 마라. 안에서 네 목소리가 나도 대답하지 마라.',
+  '07:25가 지나면 유리문 밖에서 누가 이름을 불러도 대답하지 마라. 문은 08:00 전까지 열지 마라.',
+  '교대하시는 분이 오시면 반드시 성함을 먼저 여쭤보고, 문을 열어 드리세요. 두 분이 함께 웃으며 인사하시면 무사히 퇴근하실 수 있습니다. :)'
+];
+
+/* 찢어진 메모에는 없는 '숨은 수칙' 3개 — 점포 곳곳에 붙은 쪽지에서 확인한다 */
+var HIDDEN_RULES = [
+  { id:'pos', label:'포스기', text:'새벽 3시에 포스기를 켰을 때 내 사번으로 이미 로그인돼 있으면, 로그아웃하지 마라.' },
+  { id:'bin', label:'폐기', text:'폐기 상품 바코드를 찍었는데 상품명에 내 이름이 뜨면, 폐기함에 넣지 말고 그대로 진열대에 돌려놔라.' },
+  { id:'mw', label:'전자레인지', text:'전자레인지 종료음이 세 번 울리면 세 번째 소리에는 문을 열지 마라. 처음 두 번은 기계 소리고, 세 번째는 안에서 두드리는 소리다.' }
+];
+function hiddenRule(id){ for (var i=0;i<HIDDEN_RULES.length;i++){ if (HIDDEN_RULES[i].id === id) return HIDDEN_RULES[i]; } return null; }
+
+var ITEMS = {
+  memo:      { name:'찢어진 근무수칙 메모', doc:'docMemo' },
+  roster:    { name:'덧칠된 근무표', doc:'docRoster', clue:true },
+  label:     { name:'병 속 이름표', doc:'docLabel', clue:true },
+  log:       { name:'CCTV 13분 로그', doc:'docLog', clue:true },
+  footprints:{ name:'젖은 발자국 사진', doc:'docFoot' },
+  call:      { name:'본사 통화 기록', doc:'docCall' },
+  complaint: { name:'민원 접수표 (2019.04.12)', doc:'docComplaint' },
+  news:      { name:'무료신문 귀퉁이', doc:'docNews' },
+  chopsticks:{ name:'젓가락 사진', doc:'docChop' },
+  badge:     { name:'명찰 (두 번째)', doc:'docBadge' },
+  invoice:   { name:'반품 택배 송장', doc:'docInvoice' },
+  coffee:    { name:'캔커피 영수증', doc:'docCoffee' },
+  salt:      { name:'할머니의 굵은소금 봉투', doc:'docSalt' },
+  cash:      { name:'시재점검 정산표', doc:'docCash' },
+  handover:  { name:'미납 인수인계서', doc:'docHandover' },
+  poslog:    { name:'포스기 자동 로그인 기록', doc:'docPosLog' },
+  binlabel:  { name:'폐기 바코드 출력지', doc:'docBinLabel' },
+  mwknock:   { name:'전자레인지 종료음 기록', doc:'docMwKnock' }
+};
+var CLUE_IDS = ['roster','label','log'];
+var CLUE_NAMES = { roster:'덧칠된 근무표', label:'병 속 이름표', log:'CCTV 13분 로그' };
+
+var RED7 = '<td><span class="redacted">이다현</span></td><td><span class="redacted">이다현</span></td><td><span class="redacted">이다현</span></td><td><span class="redacted">이다현</span></td><td><span class="redacted">이다현</span></td><td><span class="redacted">이다현</span></td><td><span class="redacted">이다현</span></td>';
+
+var DOCS = {
+  docMemo: { title:'찢어진 근무수칙 메모', html:function(){
+    return '<div class="paper memo-paper">'
+      + '<div class="doc-kick">찢어진 근무수칙 메모 · 카운터 서랍</div>'
+      + '<h3 class="scrawl-title">근무수칙</h3>'
+      + '<ol class="rules-scrawl">'
+      + '<li>냉장고 문이 열려 있으면 닫기 전에 맨 아래 칸부터 센다. 개수가 어제랑 같으면 그냥 닫아라.</li>'
+      + '<li>입구 종이 울렸는데 문밖에 아무도 없으면, 우산꽂이도 발자국도 건드리지 마라. 카운터 앞에서 끊기면 그대로 둬라.</li>'
+      + '<li>혼자 출력된 영수증은 소리 내어 읽지 마라. 사번 칸에 네 이름이 있어도, 전화로 이름을 물어도 대답하지 마라.</li>'
+      + '<li>창고 문틈으로 불이 새어 나와도 노크하지 마라. 안에서 네 목소리가 나도 대답하지 마라.</li>'
+      + '<li>07:25가 지나면 유리문 밖에서 누가 이름을 불러도 대답하지 마라. 문은 08:00 전까지 열지 마라.</li>'
+      + '<li class="polite">교대하시는 분이 오시면 반드시 성함을 먼저 여쭤보고, 문을 열어 드리세요. 두 분이 함께 웃으며 인사하시면 무사히 퇴근하실 수 있습니다. :)</li>'
+      + '</ol>'
+      + '<p class="pencil">* 1~5번과 다른 펜. 6번만 잉크 색이 푸르다.</p>'
+      + (state.savedRule7 ? '<div class="rule7-note"><span class="r7-cap">내가 쓴 7번 수칙</span><p>7. ' + esc(state.savedRule7) + '</p></div>' : '')
+      + '</div>';
+  }},
+  docRoster: { title:'덧칠된 근무표', html:function(){
+    return '<div class="paper roster-paper">'
+      + '<div class="doc-kick">점포 야간 근무표 · 이번 주 · 벽면 부착</div>'
+      + '<table class="roster"><thead><tr><th>구분</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th><th>일</th></tr></thead><tbody>'
+      + '<tr><th>전 근무자</th>' + RED7 + '</tr>'
+      + '<tr><th>현 근무자</th>' + RED7 + '</tr>'
+      + '<tr><th>뒷 타임</th>' + RED7 + '</tr>'
+      + '</tbody></table>'
+      + '<div class="margin-note">어제 03:00부터<br>CCTV 시계 13분 빠름.<br>고치지 말 것.</div>'
+      + '<p class="pencil">덧칠 가장자리를 손톱으로 긁어 놓았다. 검은 잉크 밑으로 ‘이다현’이 희미하게 비친다.</p>'
+      + '</div>';
+  }},
+  docLabel: { title:'병 속 이름표', html:function(){
+    return '<div class="paper note-paper">'
+      + '<div class="doc-kick">열세 번째 병 안 · 접힌 종이</div>'
+      + '<div class="handwrite big">이다현</div>'
+      + '<div class="handwrite">앞 타임 : 이다현<br>뒷 타임 : 이다현</div>'
+      + '<p class="handwrite small" style="margin-top:12px">— 오늘도 잘 부탁한다.</p>'
+      + '<div class="corner-num">13</div>'
+      + '</div>';
+  }},
+  docLog: { title:'포스기 로그', html:function(){
+    function row(t,a,b,dim){ return '<div class="rc-row' + (dim ? ' dim' : '') + '"><span>' + t + '</span><span>' + a + '</span><span>' + b + '</span></div>'; }
+    return '<div class="paper receipt">'
+      + '<div class="rc-center">점포 POS 로그 · 자동 출력</div>'
+      + '<div class="rc-center">영수증 #0413</div>'
+      + '<div class="rc-line"></div>'
+      + row('03:13','냉장고 문 열림','근무자: 본인')
+      + row('03:53','입구 종 울림','근무자: 본인')
+      + row('04:08','발자국 감지(끊김)','근무자: 본인')
+      + row('04:33','현재 로그 출력','근무자: 본인')
+      + row('07:58','시재점검 -500','(예정)', true)
+      + '<div class="rc-line"></div>'
+      + '<div class="rc-small">출력 시각 04:33 · 조작자 없음</div>'
+      + '<div class="rc-red">03:13 − 13분 = 03:00.<br>이 로그는 전부 13분 빠르게 찍혀 있다.</div>'
+      + '</div>';
+  }},
+  docComplaint: { title:'점포 구내 민원 접수표', html:function(){
+    return '<div class="paper">'
+      + '<div class="doc-kick">점포 구내 민원 접수표 · 서랍 맨 아래</div>'
+      + '<h3 class="form-title">민원 접수표</h3>'
+      + '<table class="form">'
+      + '<tr><th>접수번호</th><td>2019-0412-07</td></tr>'
+      + '<tr><th>접수일</th><td>2019. 04. 12.  03:13</td></tr>'
+      + '<tr><th>장소</th><td>이 점포 뒷골목 계단 (옛 우물터)</td></tr>'
+      + '<tr><th>내용</th><td>빨간 비닐봉지와 소금. 젖은 머리카락과 접힌 종이.</td></tr>'
+      + '<tr><th>조치</th><td><b>치우지 말 것. 본사에 보내지 말 것.</b></td></tr>'
+      + '<tr><th>전달자</th><td>이다현 <span class="stamp">접수</span></td></tr>'
+      + '</table>'
+      + '<p class="pencil">종이는 젖어 있다. 서랍 안은 바짝 말라 있다.</p>'
+      + '</div>';
+  }},
+  docNews: { title:'찢어진 지역 무료신문 귀퉁이', html:function(){
+    return '<div class="paper news-paper">'
+      + '<div class="news-mast">지역 무료신문 · 생활면 · 어제</div>'
+      + '<h3 class="news-head">뒷골목 계단, 옛 우물터였다</h3>'
+      + '<p class="news-sub">“비 안 오는 날에도 그 계단만 젖어 있어”</p>'
+      + '<p class="news-body">주민 A씨는 “우물은 2019년에 흙으로 덮었는데, 그 뒤로도 새벽만 되면 계단이 젖어 있다”고 말했다. 인근 점포 관계자는 “새벽 시간대에 그쪽으로 들어가는 사람을 본 적 없다”고 했다.</p>'
+      + '<div class="news-photo">[사진] 현장 관계자 3명.</div>'
+      + '<p class="pencil">접었다 펴니 넷이다. 넷째는 편의점 유니폼을 입고 있다.</p>'
+      + '</div>';
+  }},
+  docLunch: { title:'폐기 도시락 라벨', html:function(){
+    return '<div class="paper label-paper">'
+      + '<div class="doc-kick">폐기·할인 라벨 · 도시락 진열대</div>'
+      + '<table class="form">'
+      + '<tr><th>품명</th><td>제육 도시락</td></tr>'
+      + '<tr><th>유통기한</th><td><b>내일 새벽 03:00</b></td></tr>'
+      + '<tr><th>제조</th><td>오늘 03:13</td></tr>'
+      + '<tr><th>이름표</th><td>이다현</td></tr>'
+      + '</table>'
+      + '<div class="barcode"></div>'
+      + '<div class="bc-num">13 0000 0313</div>'
+      + '</div>';
+  }},
+  docInvoice: { title:'반품 택배 송장', html:function(){
+    return '<div class="paper">'
+      + '<div class="doc-kick">반품 택배 송장 · 카운터 위 젖은 상자</div>'
+      + '<table class="form">'
+      + '<tr><th>운송장</th><td>0313-0000-1313</td></tr>'
+      + '<tr><th>품목명</th><td><b>유품 반환(1/1)</b></td></tr>'
+      + '<tr><th>보내는 곳</th><td>이 편의점 (야간 근무자 이다현)</td></tr>'
+      + '<tr><th>받는 곳</th><td>○○유통 본사 인사팀</td></tr>'
+      + '<tr><th>수취인 서명</th><td>이다현</td></tr>'
+      + '<tr><th>반품 사유</th><td>수취인 부재</td></tr>'
+      + '</table>'
+      + '<div class="barcode"></div>'
+      + '<p class="pencil">선불 · 요금 0원 · 무게는 매일 500g씩 늘어난다.</p>'
+      + '</div>';
+  }},
+  docCash: { title:'시재점검 정산표', html:function(){
+    return '<div class="paper">'
+      + '<div class="doc-kick">시재점검 정산표 · 07:58 · 금고</div>'
+      + '<table class="form">'
+      + '<tr><th>전산 금액</th><td>350,000원</td></tr>'
+      + '<tr><th>실제 금액</th><td>349,500원</td></tr>'
+      + '<tr><th>차액</th><td class="red"><b>-500원</b></td></tr>'
+      + '<tr><th>비고</th><td>동전 칸 하나 비어 있음 (500원짜리 자리)</td></tr>'
+      + '</table>'
+      + '</div>';
+  }},
+  docHandover: { title:'미납 인수인계서', html:function(){
+    var paid = state.flags.paid500;
+    return '<div class="paper">'
+      + '<div class="doc-kick">인수인계서 · 야간 → 오전 · 07:58 저장</div>'
+      + '<table class="form">'
+      + '<tr><th>근무자</th><td>이다현</td></tr>'
+      + '<tr><th>차액</th><td>' + (paid ? '0원 (근무자 500원 입금)' : '-500원') + '</td></tr>'
+      + '<tr><th>특이사항</th><td>없음</td></tr>'
+      + '<tr><th>확인</th><td><span class="red-hand">이다현 — 미납</span></td></tr>'
+      + '</table>'
+      + '<p class="pencil">빨간 글씨는 지워지지 않는다.</p>'
+      + '</div>';
+  }},
+  docFoot: { title:'젖은 발자국 사진', html:function(){
+    return '<div class="paper note-paper">'
+      + '<div class="doc-kick">젖은 발자국 사진 · 03:55 · 입구</div>'
+      + '<p>들어온 발자국만 있고 나간 발자국이 없다. 보폭은 내 보폭과 같다. 왼발을 살짝 끈다.</p>'
+      + '</div>';
+  }},
+  docCall: { title:'본사 통화 기록', html:function(){
+    return '<div class="paper receipt">'
+      + '<div class="rc-center">통화 기록 · 본사 (수신)</div>'
+      + '<div class="rc-line"></div>'
+      + '<div class="rc-row"><span>05:33</span><span>수신</span><span>00:13</span></div>'
+      + '<div class="rc-line"></div>'
+      + '<div class="rc-quote">“그분은 지금 저희 본사에 계신데요.”</div>'
+      + '<div class="rc-small">발신 번호 02-000-1313 · 저장됨</div>'
+      + '</div>';
+  }},
+  docChop: { title:'젓가락 사진', html:function(){
+    return '<div class="paper note-paper">'
+      + '<div class="doc-kick">젓가락 사진 · 06:00 · 도시락 진열대</div>'
+      + '<p>절반 비어 있는 도시락 옆의 젓가락. 내 가방 속 젓가락과 같은 종류, 같은 색이다.</p>'
+      + '</div>';
+  }},
+  docBadge: { title:'명찰 (두 번째)', html:function(){
+    return '<div class="paper note-paper">'
+      + '<div class="doc-kick">명찰 · 06:15 · 반품 상자</div>'
+      + '<div class="badge-mock"><b>이다현</b><span>야간 근무</span></div>'
+      + '<p class="pencil">반품 상자 안에 있던 것. 하나는 지금 내가 달고 있다.</p>'
+      + '</div>';
+  }},
+  docCoffee: { title:'캔커피 영수증', html:function(){
+    return '<div class="paper receipt">'
+      + '<div class="rc-center">캔커피 1개 · 1,500원</div>'
+      + '<div class="rc-line"></div>'
+      + '<div class="rc-row"><span>06:58</span><span>카드 결제</span><span>승인</span></div>'
+      + '<div class="rc-row"><span>구매자</span><span>이다현</span><span></span></div>'
+      + '<div class="rc-line"></div>'
+      + '<div class="rc-red">건네지 않았다. 영수증은 저절로 뽑혔다.</div>'
+      + '</div>';
+  }},
+  docSalt: { title:'할머니의 굵은소금 봉투', html:function(){
+    return '<div class="paper note-paper">'
+      + '<div class="doc-kick">할머니의 굵은소금 봉투 · 06:45 · 계산대</div>'
+      + '<p>비닐봉지에 굵은소금 한 줌. 계산대 위에 흘린 소금도 굵다.</p>'
+      + '<p class="handwrite" style="font-size:20px;margin-top:8px">“여기 옛날엔 우물 덮어 둔 데였어. 문 열지 말고, 이거 뿌려 두면 안 들어와.”</p>'
+      + '</div>';
+  }},
+  docPosLog: { title:'포스기 자동 로그인 기록', html:function(){
+    function row(t,a,b){ return '<div class="rc-row"><span>' + t + '</span><span>' + a + '</span><span>' + b + '</span></div>'; }
+    return '<div class="paper receipt">'
+      + '<div class="rc-center">포스기 로그인 기록 · 자동 출력</div>'
+      + '<div class="rc-center">영수증 #0313</div>'
+      + '<div class="rc-line"></div>'
+      + row('04:08','전원 켜짐','조작자 없음')
+      + row('04:08','자동 로그인','사번 0313 이다현')
+      + row('04:11','현재 화면','근무 중')
+      + '<div class="rc-line"></div>'
+      + '<div class="rc-small">로그아웃 기록 없음 · 출력 시각 04:11</div>'
+      + '<div class="rc-red">포스기 시계도 13분 빠르다.<br>로그아웃하지 마라. 그 줄이 지워지면 근무도 지워진다.</div>'
+      + '</div>';
+  }},
+  docBinLabel: { title:'폐기 바코드 출력지', html:function(){
+    return '<div class="paper label-paper">'
+      + '<div class="doc-kick">폐기 처리 스캐너 · 출력 06:05</div>'
+      + '<table class="form">'
+      + '<tr><th>품명</th><td><b>이다현</b></td></tr>'
+      + '<tr><th>유통기한</th><td>내일 새벽 03:00</td></tr>'
+      + '<tr><th>상태</th><td>폐기 대기</td></tr>'
+      + '<tr><th>처리자</th><td>본인</td></tr>'
+      + '</table>'
+      + '<div class="barcode"></div>'
+      + '<div class="bc-num">13 0000 0605</div>'
+      + '<p class="pencil">폐기함에 넣지 않았다. 진열대에 그대로 돌려놓았다. 아직 폐기되지 않았다.</p>'
+      + '</div>';
+  }},
+  docMwKnock: { title:'전자레인지 종료음 기록', html:function(){
+    return '<div class="paper note-paper">'
+      + '<div class="doc-kick">전자레인지 종료음 기록 · 06:10 · 통로 끝</div>'
+      + '<div class="handwrite">1회 — 삐—. 기계음.<br>2회 — 삐—. 기계음.<br>3회 — 쿵, 쿵, 쿵. 기계음 아님.</div>'
+      + '<p class="pencil">문을 열지 않았다. 세 번째 소리는 안에서 두드린 것이다. 세 번 두드렸다.</p>'
+      + '</div>';
+  }}
+};
+
+/* ══════════ 상태 ══════════ */
+function freshState(){
+  return {
+    scene:'start', ending:null,
+    mental:70, stamina:80,
+    items:[], flags:{}, knownRules:[], hiddenKnown:[],
+    choiceCount:0, gag:0,
+    runTime:'00:00', cctvSec: 13*60, customers:0,
+    pendingNote:null, started:false, rollResult:null,
+    lastRule7:null, altShown:false,
+    endings:[], runs:0, savedRule7:''
+  };
+}
+var state = freshState();
+
+/* ══════════ 장면 정의 ══════════ */
+var SCENES = {
+
+  start: {
+    time:'00:00', loc:'카운터', cust:0, cam:'store_wide',
+    kicker:'00:00 — 야간 알바 첫날', title:'아침 여덟 시까지만',
+    body: function(st){
+      var lines = [
+        '00:00~08:00 야간 첫날. <b>이다현</b>, 26살. 야간수당에 주휴수당까지 챙겨주는 유일한 곳이라, 무서워도 못 그만둔다.',
+        '점장: “전에 하던 애가 인수인계 없이 그냥 나갔어요. 서랍에 찢어진 메모 있으면 버리지 말고, 8시까지만 지키세요.”',
+        '벽 근무표엔 전 근무자 이름이 검은 매직으로 덧칠돼 있다. 가장자리에 작은 볼펜 글씨 — <span class="hl">어제 03:00부터 CCTV 시계 13분 빠름. 고치지 말 것.</span>',
+        '서랍엔 찢어진 근무수칙 메모 한 장. 1~5번은 급하게 갈긴 반말인데, 6번만 유독 친절한 존댓말이다.'
+      ];
+      if (st.savedRule7) lines.push('벽 근무표 옆에 내 글씨로 쓴 <b>7번 수칙</b>이 그대로 붙어 있다. 어젯밤에 내가 쓴 문장이다.');
+      return lines;
+    },
+    extra: function(st){
+      if (!st.savedRule7) return '';
+      return '<div class="wall-note"><span class="wn-label">벽에 붙은 새 메모 · 7번 수칙</span><p>7. ' + esc(st.savedRule7) + '</p></div>';
+    },
+    docs: function(){ return ['docMemo']; },
+    choices: function(){
+      return [{ t:'찢어진 메모를 챙기고 자정을 넘긴다', d:'세 시간은 아무 일도 없었다', eff:{ item:'memo' }, next:'s0005' }];
+    }
+  },
+
+  s0005: {
+    time:'00:05', loc:'카운터', cust:0, cam:'counter_docs',
+    kicker:'00:05 — 덧칠 아래', title:'내 이름이다',
+    body: function(){
+      return [
+        '덧칠 가장자리를 손톱으로 긁는다. 검은 잉크 밑에서 희미한 글자가 드러난다.',
+        '<div class="mini-roster"><span>전 근무자<b>이다현</b></span><span>현 근무자<b>이다현</b></span><span>뒷 타임<b>이다현</b></span></div>',
+        '첫날인데, 내 이름이 세 번 적혀 있다.'
+      ];
+    },
+    docs: function(){ return ['docRoster','docMemo']; },
+    choices: function(){
+      return [
+        { t:'덧칠된 근무표를 뜯어 챙긴다', d:'단서 — 냉장고를 세기 전에 챙겨야 한다', eff:{ item:'roster' }, next:'s0300' },
+        { t:'사진만 찍고 서랍에 도로 둔다', d:'원본은 여기 둔다', next:'s0300' }
+      ];
+    }
+  },
+
+  s0300: {
+    time:'03:00', loc:'음료 냉장고 앞', cust:0, cam:'fridge_open', camAlt:'fridge_handprint',
+    rules:[1],
+    kicker:'03:00 — 첫 번째 이상', title:'냉장고 문이 열려 있다',
+    body: function(st){
+      var lines = [
+        '새벽 세 시. <b>왼쪽 문은 활짝 열려 있는데, 닫혀 있는 오른쪽 문 안쪽 유리에 손자국 김이 서려 있다.</b>',
+        '문 열리는 소리도, 닫히는 소리도, 입구 종도 없었다.',
+        '<div class="rule-line">수칙 1 — 냉장고 문이 열려 있으면 닫기 전에 맨 아래 칸부터 센다. 어제와 개수가 같으면 그냥 닫아라.</div>'
+      ];
+      return lines;
+    },
+    choices: function(st){
+      var cs = [
+        { t:'맨 아래 칸부터 센다', d:'수칙대로 한다', next:'s0308' },
+        { t:'먼저 문부터 닫는다', d:'귀신보다 전기세 잔소리가 무섭다 · 정신력 -20', eff:{ m:-20, note:'쿵. 문을 닫았다. 3초 뒤, 등 뒤에서 같은 문이 다시 열린다.' }, next:'s0308' }
+      ];
+      if (!st.flags.cctvSeen) cs.push({ t:'CCTV부터 확인한다', d:'누가 열었는지 화면에 남아 있을 것이다', next:'s0300_cctv' });
+      if (!st.flags.callSeen) cs.push({ t:'점장에게 전화한다', d:'새벽 세 시에 전화하면 혼나겠지만', next:'s0300_call' });
+      return cs;
+    }
+  },
+
+  s0300_cctv: {
+    time:'03:00', loc:'카운터', cust:0, cam:'cctv_monitor',
+    kicker:'03:00 — CAM 02', title:'실루엣이 고개를 돌린다',
+    body: function(){
+      return [
+        'CCTV 모니터. 음료 냉장고 앞 통로에 검은 실루엣이 서 있다. 고개를 숙인 채, 냉장고를 세고 있다.',
+        '화면 구석 시계는 <b>03:13</b>. 내 휴대폰은 03:00이다.',
+        '그때, 모니터 속 실루엣이 슬쩍 고개를 돌린다. 카메라를 본다.'
+      ];
+    },
+    choices: function(){
+      return [{ t:'냉장고 앞으로 돌아간다', d:'정신력 -10', eff:{ m:-10, flag:'cctvSeen' }, next:'s0300' }];
+    }
+  },
+
+  s0300_call: {
+    time:'03:00', loc:'카운터', cust:0, cam:'counter_phone',
+    kicker:'03:00 — 점장 전화', title:'스물세 번째 신호음',
+    body: function(){
+      return [
+        '점장에게 전화를 건다. 열 번, 스무 번. 신호음만 간다.',
+        '스물세 번째에 받는다. “여보세요… 전에 하던 애도 매일 밤 그랬어요. 그냥 세고 닫으세요.”',
+        '끊고 나니, 휴대폰에 부재중 전화가 하나 찍혀 있다. 발신: 점장. 방금 전.'
+      ];
+    },
+    choices: function(){
+      return [{ t:'냉장고 앞으로 돌아간다', d:'정신력 -10', eff:{ m:-10, flag:'callSeen' }, next:'s0300' }];
+    }
+  },
+
+  s0308: {
+    time:'03:08', loc:'음료 냉장고 앞', cust:0, cam:'bottle_in_fridge',
+    kicker:'03:08 — 개수', title:'열세 개',
+    body: function(){
+      return [
+        '맨 아래 칸을 센다. 열둘, 열셋. 1+1 행사인데 왜 홀수지?',
+        '열세 번째만 라벨이 없는 유리병이다. 안에 접힌 종이가 떠 있다.',
+        '어제와 개수가 같으면 그냥 닫으라고 했다. 어제 개수는 아무도 알려주지 않았다.'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'라벨 없는 병을 꺼내 종이를 편다', d:'단서 — 병 속 이름표', next:'s0308_label' },
+        { t:'병을 흔들어 본다', d:'안에서 액체가 아니라 종이 같은 것이 부딪힌다', next:'s0308_shake' },
+        { t:'그대로 두고 문을 닫는다', d:'세었으니 됐다. 수칙은 거기까지였다', next:'s0340' }
+      ];
+    }
+  },
+
+  s0308_label: {
+    time:'03:08', loc:'음료 냉장고 앞', cust:0, cam:'bottle_in_fridge',
+    kicker:'03:08 — 병 속 이름표', title:'앞 타임도, 뒷 타임도',
+    body: function(){
+      return [
+        '뚜껑을 연다. 김 서린 유리 안에서 접힌 종이가 나온다.',
+        '<div class="note-banner" style="background:rgba(200,214,160,.07);border-color:rgba(200,214,160,.4);color:#e9efd8">앞 타임 : 이다현<br>뒷 타임 : 이다현<br>— 오늘도 잘 부탁한다.</div>',
+        '병은 차갑고, 이상하게 무겁다. 종이는 접어 주머니에 넣고 병은 제자리에 둔다.'
+      ];
+    },
+    docs: function(){ return ['docLabel']; },
+    choices: function(){
+      return [{ t:'냉장고 문을 닫고 입구 쪽으로 간다', d:'수칙 1은 지켰다', eff:{ item:'label' }, next:'s0340' }];
+    }
+  },
+
+  s0308_shake: {
+    time:'03:08', loc:'음료 냉장고 앞', cust:0, cam:'bottle_in_fridge',
+    kicker:'03:08 — 흔들기', title:'한 모금',
+    body: function(){
+      return [
+        '병을 흔든다. 안에서 접힌 종이가 톡, 톡, 유리벽을 친다.',
+        '뚜껑이 반쯤 열려 있다. 안에서 단내가 난다.'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'뚜껑을 열고 종이만 꺼낸다', d:'단서 — 병 속 이름표', next:'s0308_label' },
+        { t:'한 모금 마신다', d:'목이 말랐다', next:'@C' },
+        { t:'제자리에 내려놓는다', d:'마시지 않는다', next:'s0340' }
+      ];
+    }
+  },
+
+  s0340: {
+    time:'03:40', loc:'입구', cust:0, cam:'entrance_bell',
+    rules:[2],
+    kicker:'03:40 — 입구 종', title:'손님이 아니다',
+    body: function(){
+      return [
+        '입구 종이 울린다. 문은 닫혀 있고, 유리문 밖 골목엔 아무도 없다.',
+        '골목 바닥은 바짝 말라 있다. <b>비는 오지 않는다.</b>',
+        '우산꽂이엔 젖은 우산 하나. 바닥엔 젖은 발자국이 카운터 쪽으로 이어져 있다.',
+        '<div class="rule-line">수칙 2 — 문밖에 아무도 없으면 우산꽂이도 발자국도 건드리지 마라. 카운터 앞에서 끊기면 그대로 둬라.</div>'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'발자국을 따라간다', d:'카운터 쪽으로', next:'s0355' },
+        { t:'우산을 확인한다', d:'손잡이에 이름표가 달려 있다', next:'s0340_umb' },
+        { t:'입구 종을 떼어낸다', d:'울리지 않으면 못 들어온다 · 정신력 -25', eff:{ m:-25, note:'종은 떼지 못했다. 손가락 사이로 놋쇠가 미끄러진다.' }, next:'s0355' },
+        { t:'“어서오세요!” 하고 외친다', d:'아무도 없지만 일단 인사한다', next:'s0340_hi' },
+        { t:'못 본 척 진열을 정리한다', d:'일을 하면 시간이 간다 · 정신력 -5', eff:{ m:-5 }, next:'s0355' }
+      ];
+    }
+  },
+
+  s0340_umb: {
+    time:'03:40', loc:'입구', cust:0, cam:'entrance_bell',
+    kicker:'03:40 — 우산꽂이', title:'우산 손잡이',
+    body: function(){
+      return [
+        '젖은 우산은 어제부터 꽂혀 있던 것이다. 우산꽂이 물이 반나절째 마르지 않는다.',
+        '손잡이에 이름표가 묶여 있다. 자그마한 글씨 — <b>이다현</b>.',
+        '내 우산은 집 신발장 위에 있다.'
+      ];
+    },
+    choices: function(){
+      return [{ t:'발자국 쪽으로 간다', d:'정신력 -10', eff:{ m:-10 }, next:'s0355' }];
+    }
+  },
+
+  s0340_hi: {
+    time:'03:40', loc:'입구', cust:0, cam:'entrance_bell',
+    kicker:'03:40 — 대답', title:'대답이 돌아온다',
+    body: function(){
+      return [
+        '“어서오세요!” 소리가 텅 빈 매장에 울린다. 아무도 없다.',
+        '3초 뒤, 유리문 밖에서 같은 목소리가 돌아온다. “어서오세요.”',
+        '내 목소리다. 다만, 조금 더 낮다.'
+      ];
+    },
+    choices: function(){
+      return [{ t:'발자국을 따라간다', d:'정신력 -15', eff:{ m:-15, gag:1 }, next:'s0355' }];
+    }
+  },
+
+  s0355: {
+    time:'03:55', loc:'입구', cust:0, cam:'door_footprints',
+    kicker:'03:55 — 끊긴 자리', title:'돌아가는 발자국이 없다',
+    body: function(){
+      return [
+        '발자국은 카운터 앞에서 끊긴다. 들어온 것만 있고, 나간 발자국은 없다.',
+        '보폭이 내 보폭과 같다. 왼발을 살짝 끄는 것까지 같다.',
+        '그때 카운터 포스기가 혼자 켜진다. 영수증이 길게 뽑혀 나온다.'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'카운터로 간다', next:'s0358' },
+        { t:'발자국 사진을 찍어 둔다', d:'기록 — 젖은 발자국 사진', eff:{ item:'footprints' }, next:'s0358' },
+        { t:'발자국을 닦는다', d:'수칙 2는 닦지 말라고 했다 · 정신력 -25', eff:{ m:-25, note:'닦고 뒤돌아보니, 카운터 앞까지 발자국이 다시 찍혀 있다.' }, next:'s0358' }
+      ];
+    }
+  },
+
+  s0358: {
+    time:'03:58', loc:'카운터', cust:0, cam:'pos_monitor',
+    hrules:['pos'],
+    kicker:'03:58 — 포스기 화면', title:'이미 로그인돼 있다',
+    body: function(){
+      return [
+        '카운터로 간다. 포스기 모니터가 혼자 켜져 있다. 로그인 창은 이미 닫혀 있고, 화면 오른쪽 위에 작은 글씨가 떠 있다.',
+        '<div class="mini-roster"><span>로그인<b>자동</b></span><span>사번<b>0313</b></span><span>근무자<b>이다현</b></span></div>',
+        '첫날인데 내 사번으로 이미 로그인돼 있다. 화면 구석 시계는 <b>04:11</b>. 내 휴대폰은 03:58이다.',
+        '모니터 옆에 누런 쪽지가 테이프로 붙어 있다. 찢어진 메모에는 없던 수칙이다.',
+        '<div class="rule-line secret">숨은 수칙 · 포스기 — 새벽 3시에 포스기를 켰을 때 내 사번으로 이미 로그인돼 있으면, 로그아웃하지 마라.</div>',
+        '화면 아래, <b>로그아웃</b> 버튼이 깜빡인다.'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'로그아웃 버튼을 누른다', d:'내 사번을 지우고 처음부터 다시 로그인한다', next:'@I' },
+        { t:'그대로 두고 포스기를 건드리지 않는다', d:'숨은 수칙 — 로그아웃하지 않는다', eff:{ item:'poslog' }, next:'s0420' },
+        { t:'전원 버튼을 길게 눌러 끈다', d:'꺼 두면 조용할 텐데 · 정신력 -10', eff:{ m:-10, note:'전원이 꺼졌다. 3초 뒤, 다시 켜진다. 로그인 창 — 이미 로그인됨.' }, next:'s0420' }
+      ];
+    }
+  },
+
+  s0420: {
+    time:'04:20', loc:'카운터', cust:0, cam:'pos_monitor',
+    rules:[3],
+    kicker:'04:20 — 포스기 로그', title:'근무자: 본인',
+    body: function(){
+      return [
+        '포스기에서 영수증이 길게 뽑혀 나온다. 아무도 계산하지 않았다.',
+        '03:13 냉장고 문 열림. 03:53 입구 종. 04:08 발자국 감지. 전부 내가 겪은 일이고, 전부 <b>근무자: 본인</b>이다.',
+        '지금 시각은 04:20. 근무표 가장자리 메모 — <span class="hl">CCTV 시계 13분 빠름. 고치지 말 것.</span>',
+        '<div class="rule-line">수칙 3 — 혼자 출력된 영수증은 소리 내어 읽지 마라. 사번 칸에 네 이름이 있어도, 전화로 이름을 물어도 대답하지 마라.</div>',
+        'CCTV 모니터 속 통로 한가운데, 검은 실루엣이 서 있다.'
+      ];
+    },
+    docs: function(){ return ['docLog']; },
+    choices: function(st){
+      var cs = [
+        { t:'로그와 CCTV 시계를 대조해 출력본을 접는다', d:'단서 — 03:13은 03:00이다. 13분 빠른 시계', eff:{ item:'log' }, next:'s0505' },
+        { t:'영수증을 소리 내어 읽는다', d:'수칙 3을 어긴다 · 정신력 -30', eff:{ m:-30, note:'“…03:13 냉장고 문 열림, 근무자 본인.” 읽는 순간, 모니터 속 실루엣이 고개를 돌린다.' }, next:'s0505' },
+        { t:'로그를 삭제한다', d:'없던 일로 한다 · 정신력 -10', eff:{ m:-10, note:'삭제됐다. 3초 뒤, 같은 영수증이 다시 뽑힌다.' }, next:'s0505' },
+        { t:'영수증을 바코드에 대 본다', d:'장난 · 정신력 -10', eff:{ m:-10, gag:1, note:'“등록되지 않은 상품입니다.” 상품명: 근무자(본인).' }, next:'s0505' }
+      ];
+      if (!st.flags.scoped) cs.push({ t:'CCTV를 확대해 본다', d:'실루엣을 자세히', next:'s0420_cctv' });
+      return cs;
+    }
+  },
+
+  s0420_cctv: {
+    time:'04:20', loc:'카운터', cust:0, cam:'cctv_monitor',
+    kicker:'04:20 — CAM 02 확대', title:'실루엣',
+    body: function(){
+      return [
+        '화면을 확대한다. 통로 끝 실루엣은 유니폼을 입고 있다. 등 뒤에 적힌 이름은 보이지 않는다.',
+        '실루엣이 한 걸음 움직인다. 화면 속 시계가 04:33으로 바뀐다.',
+        '내 휴대폰은 04:20이다.'
+      ];
+    },
+    choices: function(){
+      return [{ t:'포스기로 돌아간다', d:'정신력 -10', eff:{ m:-10, flag:'scoped' }, next:'s0420' }];
+    }
+  },
+
+  s0505: {
+    time:'05:05', loc:'창고 앞', cust:0, cam:'backroom_light', camAlt:'backroom_door',
+    rules:[4],
+    kicker:'05:05 — 문틈의 빛', title:'존댓말로 말한다',
+    body: function(){
+      return [
+        '창고 문틈으로 따뜻한 빛이 샌다. 창고 조명은 내가 껐다.',
+        '벽에 누군가의 손 그림자가 크게 드리워져 있다. 안에 사람이 서 있다는 뜻이다.',
+        '문 안쪽에서 들린다. “안녕하세요. 교대하러 왔습니다. 문을 열어 주시면 감사하겠습니다.”',
+        '<div class="rule-line">수칙 4 — 창고 문틈으로 불이 새어 나와도 노크하지 마라. 안에서 네 목소리가 나도 대답하지 마라.</div>'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'카운터로 돌아간다', d:'수칙 4 — 노크하지 않는다', next:'s0520' },
+        { t:'노크한다', d:'똑, 똑', next:'@F' },
+        { t:'“누구세요?” 하고 묻는다', d:'대답을 들어야겠다', next:'@F' },
+        { t:'문을 연다', d:'창고 안을 확인한다', next:'@F' },
+        { t:'문 앞에 귀를 기울인다', d:'소리만 듣는다', next:'s0505_listen' }
+      ];
+    }
+  },
+
+  s0505_listen: {
+    time:'05:05', loc:'창고 앞', cust:0, cam:'backroom_door',
+    kicker:'05:05 — 문 앞', title:'하나, 둘, 셋…',
+    body: function(){
+      return [
+        '문에 귀를 대고 숨을 죽인다. 안에서 내 목소리가 숫자를 센다.',
+        '“…열둘, 열셋.” 잠깐 멈추더니, 다시 “하나, 둘, 셋…”',
+        '발소리가 문 쪽으로 다가온다.'
+      ];
+    },
+    choices: function(){
+      return [{ t:'조용히 카운터로 돌아간다', d:'정신력 -15', eff:{ m:-15 }, next:'s0520' }];
+    }
+  },
+
+  s0520: {
+    time:'05:20', loc:'카운터', cust:0, cam:'counter_phone',
+    kicker:'05:20 — 본사 전화', title:'성함이 어떻게 되시죠',
+    body: function(){
+      return [
+        '카운터 전화가 울린다. 발신: 본사. 새벽 5시 20분에 본사가 전화할 리 없다.',
+        '“안녕하세요, 본사입니다. 지금 근무하시는 분 성함이 어떻게 되시죠?”',
+        '<div class="rule-line">수칙 3 — 전화로 이름을 물어도 대답하지 마라.</div>'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'“야간 근무자입니다”만 말한다', d:'이름은 말하지 않는다', next:'s0520b' },
+        { t:'“이다현입니다”', d:'이름을 말한다', next:'s0520_name' },
+        { t:'전화를 끊는다', d:'본사 전화가 아닐 것이다 · 정신력 -5', eff:{ m:-5 }, next:'s0520b' }
+      ];
+    }
+  },
+
+  s0520_name: {
+    time:'05:20', loc:'카운터', cust:0, cam:'counter_phone',
+    kicker:'05:20 — 이름을 말했다', title:'그분은 본사에 계신데요',
+    body: function(){
+      return [
+        '“이다현… 씨 맞으시죠?” 상대가 내가 말하지 않은 성까지 붙여 준다.',
+        '“그분은 지금 저희 본사에 계신데요. 아까 서울에서 잘 오셨다는 인사까지 받았습니다.”',
+        '수화기 너머로 내 목소리가 낮게 웃는다.'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'전화를 끊는다', d:'정신력 -25 · 이름이 이미 넘어갔다', eff:{ m:-25, flag:'nameGiven', item:'call' }, next:'s0520b' },
+        { t:'“제가 여기 있는데요” 하고 받아친다', d:'끝까지 통화한다', next:'@D' }
+      ];
+    }
+  },
+
+  s0520b: {
+    time:'05:20', loc:'카운터', cust:0, cam:'cctv_monitor',
+    kicker:'05:20 — 서랍 맨 아래', title:'점포 구내 민원 접수표',
+    body: function(){
+      return [
+        '서랍 맨 아래에서 도장 찍힌 접수표가 나온다. 종이가 축축한데, 서랍 안은 바짝 말라 있다.',
+        '접수일 2019.04.12. 장소는 이 점포 뒷골목 계단. 내용: 빨간 비닐봉지와 소금. 젖은 머리카락과 접힌 종이.',
+        '조치: 치우지 말 것. 본사에 보내지 말 것. — 전달자: <b>이다현</b>.'
+      ];
+    },
+    docs: function(){ return ['docComplaint']; },
+    choices: function(){
+      return [
+        { t:'접수표를 챙긴다', d:'기록 — 민원 접수표 (2019.04.12)', eff:{ item:'complaint' }, next:'s0530' },
+        { t:'사진만 찍어 둔다', next:'s0530' },
+        { t:'서랍을 닫는다', d:'치우지 말 것. 본사에 보내지 말 것', next:'s0530' }
+      ];
+    }
+  },
+
+  s0530: {
+    time:'05:30', loc:'카운터', cust:0, cam:'aisle_dark',
+    kicker:'05:30 — 수집 기록', title:'찢어진 지역 무료신문',
+    body: function(){
+      return [
+        '어제 날짜 지역 무료신문. 생활면 한 귀퉁이가 찢어져 있다.',
+        '“뒷골목 계단, 옛 우물터였다” — 주민 “비 안 오는 날에도 그 계단만 젖어 있어.”',
+        '사진 속 사람은 셋. 접었다 펴니 넷이다. 넷째는 이 점포 유니폼을 입고 있다.'
+      ];
+    },
+    docs: function(){ return ['docNews']; },
+    choices: function(){
+      return [
+        { t:'귀퉁이를 찢어 챙긴다', d:'기록 — 무료신문 귀퉁이', eff:{ item:'news' }, next:'s0600' },
+        { t:'사진 속 사람을 다시 센다', d:'숫자를 확인한다 · 정신력 -10', eff:{ m:-10, gag:1, note:'셋, 넷, 다섯. 신문을 접자 다시 셋으로 돌아온다.' }, next:'s0600' },
+        { t:'폐기 봉투에 넣는다', d:'읽지 않은 것으로 한다', next:'s0600' }
+      ];
+    }
+  },
+
+  s0600: {
+    time:'06:00', loc:'도시락 진열대', cust:0, cam:'lunchboxes',
+    kicker:'06:00 — 폐기 시간', title:'절반 비어 있는 도시락',
+    body: function(){
+      return [
+        '진열대 한가운데 도시락 하나만 유통기한이 <b>내일 새벽 03:00</b>이다. 제조는 오늘 03:13.',
+        '이름표: 이다현. 뚜껑을 열자 반쯤 비어 있고, 젓가락은 내 가방 속 것과 같은 종류다.',
+        '내일 새벽 3시까지 남았으니, 지금 먹으면 하루 이득 아니다.'
+      ];
+    },
+    docs: function(){ return ['docLunch']; },
+    choices: function(){
+      return [
+        { t:'폐기 봉투에 넣고 매듭을 두 번 묶는다', d:'남기지 않는다', next:'s0605' },
+        { t:'전자레인지에 1분 30초 돌려 먹는다', d:'따뜻하면 덜 무섭다', next:'@H' },
+        { t:'남은 절반을 그냥 먹는다', d:'배가 고팠다 · 정신력 -25', eff:{ m:-25, gag:1 }, next:'s0605' },
+        { t:'젓가락을 사진으로 찍어 둔다', d:'기록 — 젓가락 사진', eff:{ item:'chopsticks' }, next:'s0605' },
+        { t:'하나만 남겨 냉장고 맨 아래 칸에 둔다', d:'열세 번째 병 옆에 · 정신력 -15', eff:{ m:-15 }, next:'s0605' }
+      ];
+    }
+  },
+
+  s0605: {
+    time:'06:05', loc:'도시락 진열대', cust:0, cam:'lunchboxes',
+    hrules:['bin'],
+    kicker:'06:05 — 폐기 바코드', title:'상품명: 이다현',
+    body: function(){
+      return [
+        '폐기 처리대로 간다. 손에 든 도시락 바코드에 스캐너를 댄다. 삐— 소리와 함께 화면에 품명이 뜬다.',
+        '<div class="mini-roster"><span>품명<b>이다현</b></span><span>수량<b>1개</b></span><span>상태<b>폐기 대기</b></span></div>',
+        '제육 도시락이어야 하는데, 상품명 칸에 내 이름이 떠 있다.',
+        '스캐너 옆, 폐기함 뚜껑 안쪽에 쪽지가 붙어 있다.',
+        '<div class="rule-line secret">숨은 수칙 · 폐기 — 폐기 상품 바코드를 찍었는데 상품명에 내 이름이 뜨면, 폐기함에 넣지 말고 그대로 진열대에 돌려놔라.</div>',
+        '폐기함 뚜껑이 반쯤 열려 있다. 안에서 비닐 냄새가 올라온다.'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'폐기함에 넣고 뚜껑을 닫는다', d:'폐기 시간은 지켜야 한다', next:'@J' },
+        { t:'진열대에 그대로 돌려놓는다', d:'숨은 수칙 — 폐기함에 넣지 않는다', eff:{ item:'binlabel' }, next:'s0610' },
+        { t:'바코드를 한 번 더 찍는다', d:'잘못 읽었을 수도 있다 · 정신력 -10', eff:{ m:-10, note:'삐— 상품명: 이다현. 한 번 더 찍어도 상품명: 이다현.' }, next:'s0605' }
+      ];
+    }
+  },
+
+  s0610: {
+    time:'06:10', loc:'통로 끝', cust:0, cam:'aisle_dark',
+    hrules:['mw'],
+    kicker:'06:10 — 전자레인지 종료음', title:'세 번 울린다',
+    body: function(){
+      return [
+        '진열대 옆 전자레인지가 저절로 돌기 시작한다. 아무도 누르지 않았다. 창 안은 텅 비어 있다.',
+        '삐—. 첫 번째 종료음. 잠깐, 삐—. 두 번째 종료음.',
+        '전자레인지 문에 작은 스티커가 붙어 있다.',
+        '<div class="rule-line secret">숨은 수칙 · 전자레인지 — 전자레인지 종료음이 세 번 울리면 세 번째 소리에는 문을 열지 마라. 처음 두 번은 기계 소리고, 세 번째는 안에서 두드리는 소리다.</div>',
+        '그리고 세 번째 소리가 들린다. 삐—. 아니, <b>쿵, 쿵, 쿵.</b>'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'세 번째 소리에 문을 연다', d:'안에 뭐가 들었는지 확인한다', next:'@K' },
+        { t:'문을 열지 않고 그대로 지나간다', d:'숨은 수칙 — 세 번째 소리에는 문을 열지 않는다', eff:{ item:'mwknock' }, next:'s0615' },
+        { t:'전자레인지의 전원 코드를 뽑는다', d:'소리를 끊어 본다 · 정신력 -10', eff:{ m:-10, note:'코드를 뽑았다. 소리가 멈추지 않는다. 쿵, 쿵, 쿵. 벽 안쪽에서 들린다.' }, next:'s0615' }
+      ];
+    }
+  },
+
+  s0615: {
+    time:'06:15', loc:'카운터', cust:0, cam:'wet_parcel',
+    kicker:'06:15 — 분실물', title:'유품 반환 (1/1)',
+    body: function(){
+      return [
+        '카운터 위 택배 상자에서 물이 뚝, 뚝 떨어진다. 송장 품목명 — <b>유품 반환(1/1)</b>. 보내는 곳이 이 편의점이다.',
+        '뜯어 보니 명찰 하나와 젖은 깔창 한 쌍. 명찰엔 이다현. 하나는 지금 내가 목에 달고 있다.',
+        '수취인 서명 칸에도 이다현. 반품 사유: 수취인 부재.'
+      ];
+    },
+    docs: function(){ return ['docInvoice']; },
+    choices: function(){
+      return [
+        { t:'명찰을 챙긴다', d:'기록 — 명찰 (두 번째)', eff:{ item:'badge' }, next:'s0630' },
+        { t:'깔창을 내 신발과 대 본다', d:'크기가 맞는지 · 정신력 -10', eff:{ m:-10, note:'딱 맞는다. 발바닥이 축축해진다.' }, next:'s0630' },
+        { t:'송장을 찍어 둔다', d:'기록 — 반품 택배 송장', eff:{ item:'invoice' }, next:'s0630' },
+        { t:'상자를 다시 봉해 창고에 둔다', d:'치우지 말라는 말이 떠오른다', next:'s0630' }
+      ];
+    }
+  },
+
+  s0630: {
+    time:'06:30', loc:'카운터', cust:1, cam:'grandma',
+    kicker:'06:30 — 좋은 아침', title:'늘 오시는 분',
+    body: function(){
+      return [
+        '입구 종이 울리고 단골 할머니가 들어온다. 캔커피 하나를 카운터에 올린다.',
+        '계산은 정상적으로 끝난다. 카드, 거스름돈, 아무 일도 없다.',
+        '“오늘도 혼자 근무하시네. 손님이 나 하나뿐이라 좋겠어.”'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'“어제도 오셨어요?” 하고 묻는다', d:'계산하시는 손을 멈춘다', next:'s0645' },
+        { t:'그냥 계산해 드린다', d:'평범한 아침으로 둔다', next:'s0645' },
+        { t:'“오늘은 문 닫았어요” 하고 내보낸다', d:'정신력 -20', eff:{ m:-20, note:'할머니는 문이 아니라 벽을 보며 웃는다. “문은 네가 열면 되는 거야.”' }, next:'s0645' }
+      ];
+    }
+  },
+
+  s0645: {
+    time:'06:45', loc:'카운터', cust:1, cam:'salt_bag',
+    kicker:'06:45 — 할머니의 굵은소금', title:'문 열지 마라',
+    body: function(){
+      return [
+        '할머니가 계산대에 봉투 하나를 올려둔다. 굵은소금 한 봉지. “여기 옛날엔 우물 덮어 둔 데였어.”',
+        '“문 열지 말고, 이거 뿌려 두면 안 들어와. 어제 그 애는 늦게 알았어.”',
+        'CCTV 속 입구는 여전히 비어 있다. 계산대 위엔 캔커피 한 개와 소금 봉투뿐이다.',
+        '영수증이 저절로 뽑힌다. 구매자 칸: 이다현.'
+      ];
+    },
+    docs: function(){ return ['docSalt','docCoffee']; },
+    choices: function(st){
+      var cs = [
+        { t:'소금 봉투를 챙긴다', d:'기록 — 할머니의 굵은소금 봉투', eff:{ item:'salt' }, next:'s0725' },
+        { t:'캔커피 영수증을 챙긴다', d:'기록 — 캔커피 영수증', eff:{ item:'coffee' }, next:'s0725' },
+        { t:'할머니를 따라 나가 본다', d:'골목 계단까지', next:'@E' }
+      ];
+      if (!st.flags.cctvGrandma) cs.push({ t:'CCTV를 돌려 입구를 확인한다', d:'들어오는 장면 찾기', next:'s0645_cctv' });
+      return cs;
+    }
+  },
+
+  s0645_cctv: {
+    time:'06:45', loc:'카운터', cust:1, cam:'cctv_monitor',
+    kicker:'06:45 — CAM 02 되감기', title:'안 잡힌다',
+    body: function(){
+      return [
+        '입구 화면을 30초 전으로 되감는다. 종이 울리는 순간, 유리문은 열리지 않았다.',
+        '할머니는 화면에 없다. 카운터 앞 의자에 앉아 있는 건 내 뒤통수뿐이다.',
+        '할머니가 뒤에서 말한다. “화면엔 원래 안 나와.”'
+      ];
+    },
+    choices: function(){
+      return [{ t:'카운터로 돌아간다', d:'정신력 -15', eff:{ m:-15, flag:'cctvGrandma' }, next:'s0645' }];
+    }
+  },
+
+  s0725: {
+    time:'07:25', loc:'입구', cust:0, cam:'door_figure',
+    rules:[5,6],
+    kicker:'07:25 — 뒷 타임 근무자', title:'이름을 부르라고 했다',
+    body: function(){
+      return [
+        '유리문 밖에 교대자가 서 있다. 얼굴이 흐릿하다. 안개 낀 유리 너머로 어깨만 보인다.',
+        '문 앞에서 노크한다. 똑, 똑.',
+        '찢어진 메모 6번은 유독 친절한 존댓말이었다. “교대하시는 분께는 반드시 성함을 먼저 여쭤보고, 문을 열어 드리세요.”',
+        '근무표의 뒷 타임 칸 — <b>이다현</b>.',
+        '<div class="rule-line">수칙 5 — 유리문 밖에서 누가 이름을 불러도 대답하지 마라. 문은 08:00 전까지 열지 마라.</div>'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'아무 이름도 부르지 않고 기다린다', d:'수칙 5 — 대답하지 않는다', next:'s0730' },
+        { t:'“이다현?” 하고 뒷 타임 이름을 부른다', d:'이름 찍기 · 50/50', next:'s0725_name' },
+        { t:'“점장님?” 하고 부른다', d:'점장님이 왔을지도 모른다 · 정신력 -10', eff:{ m:-10, note:'문밖 인물은 대답 대신 고개를 갸웃한다.' }, next:'s0730' },
+        { t:'문을 열어 드린다', d:'수칙 6번이 시키는 대로', next:'@G' }
+      ];
+    }
+  },
+
+  s0725_name: {
+    time:'07:25', loc:'입구', cust:0, cam:'door_figure',
+    kicker:'07:25 — 이름 찍기', title:'문밖의 얼굴',
+    body: function(st){
+      var lines = [
+        '“이다현?”',
+        '유리문 너머의 얼굴이 또렷해진다. 나와 똑같은 얼굴이다. 똑같은 눈, 똑같은 점.',
+        '문밖의 내가 손을 들어 유리문에 댄다. 자국은 안쪽에 찍힌다.'
+      ];
+      if (st.rollResult === 'heal') lines.push('<b>문밖의 내가 고개를 끄덕이고 한 걸음 물러선다.</b> 가슴 한가운데가 환해진다. 정신력·체력 최대 회복.');
+      else lines.push('<b>문밖의 내가 이마를 유리문에 부딪친다. 쿵.</b> 그 소리와 함께 머릿속이 반으로 쪼개진다. 정신력·체력 절반.');
+      return lines;
+    },
+    choices: function(){
+      return [{ t:'07:30까지 물러나 기다린다', next:'s0730' }];
+    }
+  },
+
+  s0730: {
+    time:'07:30', loc:'입구', cust:0, cam:'door_figure',
+    kicker:'07:30 — 교대 확인', title:'뽀송한 신발',
+    body: function(){
+      return [
+        '07:30. 유리문을 사이에 두고 교대자와 마주 섰다.',
+        '문밖 교대자의 신발은 뽀송하다. 내 운동화 밑창은 발목까지 젖어 있다.',
+        '포스기에서 영수증이 먼저 뽑힌다. <b>07:43 교대 완료 — 근무자: 본인</b>.',
+        '<div class="rule-line">수칙 5 — 문은 08:00 전까지 열지 마라.</div>'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'“08시 전엔 교대 안 됩니다” 하고 기다린다', d:'수칙 5', next:'s0745' },
+        { t:'“성함이 어떻게 되세요?” 하고 묻는다', d:'수칙 6번의 친절한 존댓말', next:'s0730_ask' },
+        { t:'유리문에 손을 맞댄다', d:'자국은 안쪽에 찍힌다 · 정신력 -10', eff:{ m:-10 }, next:'s0745' },
+        { t:'문을 연다', d:'수칙 6번이 시키는 대로', next:'@G' }
+      ];
+    }
+  },
+
+  s0730_ask: {
+    time:'07:30', loc:'입구', cust:0, cam:'door_figure',
+    kicker:'07:30 — 성함', title:'“이다현이에요”',
+    body: function(){
+      return [
+        '문밖 인물이 입을 연다. 유리문 너머로 들릴 리 없는 목소리가 귓가에 꽂힌다.',
+        '“이다현이에요. 문 좀 열어 주세요. 안이 차가워요.”',
+        '나도 모르게 손이 손잡이로 간다.'
+      ];
+    },
+    choices: function(){
+      return [
+        { t:'대답하지 않고 한 걸음 물러난다', d:'수칙 5 · 정신력 -20', eff:{ m:-20 }, next:'s0745' },
+        { t:'문을 연다', d:'밖에서 기다리기 힘들었겠다', next:'@G' }
+      ];
+    }
+  },
+
+  s0745: {
+    time:'07:45', loc:'카운터', cust:0, cam:'cash_drawer',
+    kicker:'07:45 — 시재점검', title:'500원이 모자라다',
+    body: function(){
+      return [
+        '금고를 두 번 센다. 전산 350,000원. 실제 349,500원.',
+        '500원이 모자란다. 생수 한 병 값이다. 비어 있는 동전 칸은 500원짜리 한 개 자리.',
+        '인수인계서엔 아직 아무것도 쓰지 않았다.'
+      ];
+    },
+    docs: function(){ return ['docCash']; },
+    choices: function(){
+      return [
+        { t:'지갑에서 500원을 넣어 맞춘다', d:'내 돈으로 채운다', eff:{ flag:'paid500', item:'cash' }, next:'s0745b' },
+        { t:'인수인계서에 -500원을 그대로 적는다', d:'차액을 남긴다', eff:{ flag:'wrote500', item:'cash' }, next:'s0745b' },
+        { t:'한 번 더 센다', d:'천천히 다시', eff:{ item:'cash', note:'네 번 세도 349,500원. 동전 칸은 그대로 비어 있다.' }, next:'s0745b' }
+      ];
+    }
+  },
+
+  s0745b: {
+    time:'07:45', loc:'카운터', cust:0, cam:'counter_docs',
+    kicker:'07:45 — 인수인계서', title:'이름 옆의 빨간 글씨',
+    body: function(st){
+      if (st.flags.paid500) {
+        return [
+          '지갑에서 500원을 꺼내 동전 칸에 넣는다. 전산과 실제가 맞는다.',
+          '인수인계서 차액 칸에 0원을 적고 저장한다. 그런데 이름 옆에 빨간 글씨로 <b>미납</b>이 찍혀 있다. 지워지지 않는다.',
+          '금고 문을 닫는다. 시계는 07:58. 조금 있으면 08:00이다.'
+        ];
+      }
+      if (st.flags.wrote500) {
+        return [
+          '인수인계서 차액 칸에 -500원을 적고 저장한다.',
+          '이름 옆에 빨간 글씨로 <b>미납</b>이 찍힌다. 지워지지 않는다.',
+          '금고 문을 닫는다. 시계는 07:58. 조금 있으면 08:00이다.'
+        ];
+      }
+      return [
+        '인수인계서 차액 칸은 비워 둔 채 저장했다. 차액 -500원이 그대로 넘어간다.',
+        '내 이름 옆에 빨간 글씨로 <b>미납</b>이 찍힌다. 지워지지 않는다.',
+        '금고 문을 닫는다. 시계는 07:58. 조금 있으면 08:00이다.'
+      ];
+    },
+    docs: function(){ return ['docHandover']; },
+    choices: function(){
+      return [{ t:'08:00 교대 확인을 누른다', eff:{ item:'handover' }, next:'s0800' }];
+    }
+  },
+
+  s0800: {
+    time:'08:00', loc:'가게 앞', cust:0, cam:'street_dawn',
+    kicker:'08:00 — 퇴근 확인',
+    title: function(st){ return clues3(st) ? '빈 줄' : '닫힌 메모장'; },
+    body: function(st){
+      var lines = [
+        '08:00. 교대 확인을 누른다. 포스기에서 <b>08:13 퇴근 확인 — 근무자: 본인</b> 영수증이 뽑힌다.',
+        '문을 열고 나온다. 문밖엔 아무도 없다. 골목은 바짝 말라 있다.'
+      ];
+      if (clues3(st)) {
+        lines.push('휴대폰 메모장이 열려 있다. 내가 연 적 없다. 빈 줄 하나에 커서가 깜빡인다.');
+        lines.push('덧칠된 근무표. 13분 빠른 시계. 병 속 이름표. 세 가지가 머릿속에서 한 줄로 맞춰진다.');
+        lines.push('1번부터 6번까지는 있다. 그런데 6번은 내 글씨가 아니다. <b>7번 수칙을 적어야 한다.</b>');
+      } else {
+        lines.push('휴대폰 메모장이 열려 있다. 빈 줄 하나에 커서가 깜빡이는데, 아무것도 적히지 않는다.');
+        lines.push('신발은 어느새 말라 있다. 아무 일도 없었던 것처럼 골목을 빠져나온다.');
+      }
+      return lines;
+    },
+    custom: 'memo',
+    choices: function(st){
+      if (clues3(st)) return [];
+      return [{ t:'메모장을 닫고 집으로 간다', d:'보지 않는다', next:'@' + resolveAB(st) }];
+    }
+  }
+};
+
+/* ══════════ 엔딩 ══════════ */
+function endingFrame(e, inner, opts){
+  opts = opts || {};
+  var lines = (typeof e.lines === 'function' ? e.lines(state) : e.lines) || [];
+  var h = '<div class="ending">';
+  h += '<div class="scene-kicker">' + e.kicker + '</div>';
+  h += '<h2 class="scene-title">' + e.title + '</h2>';
+  h += '<div class="scene-body">' + lines.map(function(t){ return /^<(div|table|ul|ol|section)/.test(t) ? t : '<p>' + t + '</p>'; }).join('') + '</div>';
+  h += inner;
+  h += '<div class="stats">'
+    + '<div class="stat"><b>' + state.mental + '</b><span>남은 정신력</span></div>'
+    + '<div class="stat"><b>' + state.knownRules.length + '/6</b><span>확인한 수칙</span></div>'
+    + '<div class="stat"><b>' + state.choiceCount + '</b><span>내린 선택</span></div>'
+    + '</div>';
+  h += '<p class="dex-line">지금까지 본 엔딩 ' + mainDexCount() + '/' + DEX_ORDER.length + ' — ' + (opts.hint || '') + '</p>';
+  h += '<button class="btn-primary" type="button" id="btnAgain">다시 첫날 자정으로</button>';
+  h += '</div>';
+  return h;
+}
+
+function missingHint(){
+  var c = checkClues();
+  var miss = c.list.filter(function(x){ return !x.ok; }).map(function(x){ return x.name; });
+  if (!miss.length) return '단서는 다 모았다. 08:00에 메모장의 빈 줄에 7번 수칙을 적으면 다른 새벽이 온다.';
+  return '모자란 단서: ' + miss.join(', ') + '. 단서 3종을 모두 챙기면 08:00에 빈 줄이 열린다.';
+}
+
+var ENDINGS = {
+  'true': {
+    code:'TRUE · 08:00', name:'일곱 번째 수칙', tag:'진엔딩',
+    kicker:'TRUE ENDING — 08:00 일곱 번째 수칙', title:'일곱 번째 수칙',
+    hint:'덧칠된 근무표 · CCTV 13분 로그 · 병 속 이름표를 다 챙겨 08:00에 7번 수칙을 쓴다.',
+    lines: function(){
+      return [
+        '저장을 누른다. 메모장이 스스로 닫히고, 화면에 내가 쓴 문장이 한 줄 남는다.',
+        '08:00. 문을 열고 나온다. 문밖엔 아무도 없다. 유리문 안쪽, 카운터 앞에 젖은 발자국이 새로 하나 찍혀 있다. 이번엔 밖으로 나가는 방향이다.',
+        '다음 날 새벽 03:00. 벽 근무표 6번 아래에 내 글씨로 7번이 붙어 있다.',
+        '오늘의 앞 타임 근무자가 그 줄을 읽고, 볼펜을 들어 8번을 쓰기 시작한다.'
+      ];
+    },
+    html: function(st){
+      var r7 = st.lastRule7 || st.savedRule7 || '';
+      var inner = '<div class="ecard">'
+        + '<div class="ec-head">휴대폰 메모장 · 저장됨</div>'
+        + '<p class="saved-rule"><span>7.</span> ' + esc(r7) + '</p>'
+        + '<div class="ec-foot">다음 판 첫 화면과 근무수칙에 이 문장이 그대로 붙습니다.</div>'
+        + '</div>';
+      return endingFrame(ENDINGS['true'], inner, { hint:'진엔딩을 보았다. 다른 선택으로 다른 새벽도 확인해 보자.' });
+    }
+  },
+  A: {
+    code:'ENDING · A', name:'정상 퇴근', tag:'리뷰 알림',
+    kicker:'ENDING A — 리뷰 알림', title:'정상 퇴근',
+    hint:'단서를 다 모으지 못한 채 08:00을 맞는다.',
+    lines: function(){
+      return [
+        '여덟 시, 문을 열고 나온다. 골목은 바짝 말라 있고, 신발은 어느새 말라 있다.',
+        '집에 도착해 휴대폰을 본다. 새 리뷰 알림이 떠 있다.',
+        '작성 시간 03:13. 내가 근무하던 시간에, 나를 본 사람이 있다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard review">'
+        + '<div class="ec-head">새 리뷰 1건 · 삭제 불가</div>'
+        + '<div class="stars">★☆☆☆☆</div>'
+        + '<p>“밤 3시 알바생분, 왜 계속 냉장고만 세고 계셨나요? 세는 소리가 밖까지 들렸어요.”</p>'
+        + '<div class="ec-foot">작성자: 늘 오시는 분 · 작성 시각 03:13</div>'
+        + '</div>';
+      return endingFrame(ENDINGS.A, inner, { hint: missingHint() });
+    }
+  },
+  B: {
+    code:'ENDING · B', name:'인수인계', tag:'입금 알림',
+    kicker:'ENDING B — 입금 알림', title:'인수인계',
+    hint:'07:45 시재 차액 -500원을 인수인계서에 남기고 08:00을 맞는다.',
+    lines: function(){
+      return [
+        '여덟 시. 금고와 인수인계서를 맞춰 놓고 나온다.',
+        '점심때 통장에 입금 알림이 온다. 500원. 보낸 사람 칸엔 ‘이 편의점’.',
+        '메모: ‘차액 정산 완료. 다음은 네가 낸다.’',
+        '500원은 사라지지 않는다. 자리만 옮긴다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard deposit">'
+        + '<div class="ec-head">입금 알림</div>'
+        + '<div class="amt">+500원</div>'
+        + '<dl><dt>보낸 분</dt><dd>이 편의점</dd><dt>받는 분</dt><dd>이다현</dd><dt>메모</dt><dd>차액 정산 완료. 다음은 네가 낸다.</dd></dl>'
+        + '<div class="ec-foot">거래 시각 07:58</div>'
+        + '</div>';
+      return endingFrame(ENDINGS.B, inner, { hint: missingHint() });
+    }
+  },
+  C: {
+    code:'ENDING · C', name:'열세 번째 병', tag:'냉장고 맨 아래 칸',
+    kicker:'ENDING C — 열세 번째 병', title:'열세 번째 병',
+    hint:'03:08, 열세 번째 병을 한 모금 마신다.',
+    lines: function(){
+      return [
+        '한 모금 삼킨다. 차갑지도 달지도 않다. 안에서 종이가 혀를 간질인다.',
+        '뚜껑을 닫으려는데, 병 입구가 내 손목을 물고 늘어난다. 손가락이 종이처럼 접혀 안으로 빨려 들어간다.',
+        '03:40. 냉장고 맨 아래 칸. 라벨 없는 병이 다시 열세 개다. 맨 앞의 열세 번째 병 라벨엔 방금 마른 잉크로 ‘이다현’이라고 적혀 있다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard">'
+        + '<div class="ec-head">재고 확인서 · 음료 냉장고 맨 아래 칸</div>'
+        + '<p>열둘, 열셋. 다시 열셋.</p>'
+        + '<dl><dt>라벨 없는 병</dt><dd>1개</dd><dt>이름표</dt><dd>이다현</dd><dt>비고</dt><dd>교체 완료</dd></dl>'
+        + '<div class="ec-foot">확인 시각 03:40</div>'
+        + '</div>';
+      return endingFrame(ENDINGS.C, inner, { hint: ENDINGS.C.hint });
+    }
+  },
+  D: {
+    code:'ENDING · D', name:'읽음 확인', tag:'본사 전화',
+    kicker:'ENDING D — 읽음 확인', title:'읽음 확인',
+    hint:'05:20, 본사 전화에 이름을 말하고 “제가 여기 있는데요”라고 받아친다.',
+    lines: function(){
+      return [
+        '“제가 여기 있는데요.” 수화기 너머로 숨소리가 뚝 멈춘다.',
+        '“아, 네. 그럼 그대로 계세요.” 통화가 끊긴다.',
+        '휴대폰 화면에 메시지가 하나 뜬다. 보낸 사람: 이다현.',
+        '내용은 한 줄. ‘읽음’. 그 뒤로 휴대폰 시계는 03:13에서 움직이지 않는다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard msg">'
+        + '<div class="ec-head">메시지 · 이다현</div>'
+        + '<p>08:00에 문 열게요.</p>'
+        + '<div class="ec-foot" style="text-align:right">읽음</div>'
+        + '</div>';
+      return endingFrame(ENDINGS.D, inner, { hint: ENDINGS.D.hint });
+    }
+  },
+  E: {
+    code:'ENDING · E', name:'같은 골목', tag:'옛 우물터',
+    kicker:'ENDING E — 같은 골목', title:'같은 골목',
+    hint:'06:45, 할머니를 따라 골목 계단으로 나간다.',
+    lines: function(){
+      return [
+        '할머니를 따라 가게 뒤 골목 계단으로 나간다. 뒤에서 유리문이 저절로 닫힌다.',
+        '계단 밑엔 흙으로 덮인 옛 우물이 있고, 가장자리에 굵은소금이 뿌려져 있다.',
+        '할머니는 내려가며 뒤돌아보지 않고 말한다. “여기까지 오면 다 똑같아. 다음엔 문 열어 주지 마.”',
+        '내 뒤로 젖은 발자국이 하나씩 찍힌다. 나가는 발자국은 없다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard">'
+        + '<div class="ec-head">무료신문 사회면 · 뒷골목 계단</div>'
+        + '<p>새벽 5시 40분, 20대 여성 실종.</p>'
+        + '<p>마지막 목격자: “혼자 계단을 내려가더라.”</p>'
+        + '<dl><dt>기사 사진</dt><dd>사람 셋. 접으면 넷.</dd></dl>'
+        + '<div class="ec-foot">어제 자 지역면</div>'
+        + '</div>';
+      return endingFrame(ENDINGS.E, inner, { hint: ENDINGS.E.hint });
+    }
+  },
+  F: {
+    code:'ENDING · F', name:'노크', tag:'창고 문',
+    kicker:'ENDING F — 노크', title:'노크',
+    hint:'05:05, 창고 문을 두드리거나 대답하거나 연다.',
+    lines: function(){
+      return [
+        '수칙 4는 노크하지 말라는 말이었다. 노크 소리에, 문이 안쪽에서 천천히 열린다.',
+        '창고엔 상자만 쌓여 있다. 문틈의 빛은 꺼져 있다. 아무도 없다.',
+        '돌아서서 카운터로 가는데, 등 뒤에서 내 목소리가 문을 두드린다. 똑, 똑.',
+        '하나, 둘, 셋… 열셋까지 세고, 다시 처음부터 노크한다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard">'
+        + '<div class="ec-head">점포 구내 민원 접수표 · 추가</div>'
+        + '<dl><dt>접수일</dt><dd>다음 날 03:13</dd><dt>내용</dt><dd>창고 안쪽 노크 소리. 근무자 본인 목소리.</dd><dt>조치</dt><dd>치우지 말 것. 본사에 보내지 말 것.</dd></dl>'
+        + '</div>';
+      return endingFrame(ENDINGS.F, inner, { hint: ENDINGS.F.hint });
+    }
+  },
+  G: {
+    code:'ENDING · G', name:'근무 중', tag:'문을 열었다',
+    kicker:'ENDING G — 근무 중', title:'근무 중',
+    hint:'07:25~07:30, 문밖 교대자에게 문을 열어 준다.',
+    lines: function(){
+      return [
+        '문을 연다. 문밖엔 아무도 없다. 젖은 발자국이 안쪽으로 이어지다 카운터 앞에서 끊긴다.',
+        '카운터에 돌아서니 포스기에서 영수증이 뽑힌다. 08:13 교대 완료 — 근무자: 본인.',
+        '유리문 밖에 또 교대자가 서 있다. 아까 그 얼굴이다. 이번엔 내 얼굴이다.',
+        '그날 이후 이 점포의 야간 근무표 뒷 타임 칸은 매일 이다현이다. 당신은 아직 근무 중이다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard">'
+        + '<div class="ec-head">야간 근무표 · 이번 주</div>'
+        + '<dl><dt>전 근무자</dt><dd>이다현</dd><dt>현 근무자</dt><dd>이다현</dd><dt>뒷 타임</dt><dd>이다현</dd><dt>교대</dt><dd>08:00 (연중)</dd></dl>'
+        + '</div>';
+      return endingFrame(ENDINGS.G, inner, { hint: ENDINGS.G.hint });
+    }
+  },
+  I: {
+    code:'ENDING · I', name:'근무 시간 0시간', tag:'급여 명세서',
+    kicker:'ENDING I — 급여 명세서', title:'근무 시간 0시간',
+    hint:'03:58, 포스기에서 내 사번으로 로그인된 상태를 로그아웃한다.',
+    lines: function(){
+      return [
+        '로그아웃을 누른다. 화면에 “근무 종료 — 사번 0313 이다현”이 뜨고, 포스기가 조용해진다.',
+        '아무 일도 일어나지 않았다. 남은 시간은 평소처럼 흘렀고, 여덟 시에 문을 열고 나왔다.',
+        '그달 말, 휴대폰으로 급여 명세서가 도착한다. 근무 시간 0시간. 지급액 0원.',
+        '야간수당도 주휴수당도 없다. 새벽 06:58, 내 이름으로 결제된 캔커피 1,500원만 남아 있다.',
+        '로그아웃한 순간, 근무는 끝난 것으로 처리됐다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard">'
+        + '<div class="ec-head">급여 명세서 · 이번 달분</div>'
+        + '<dl><dt>성명</dt><dd>이다현 (사번 0313)</dd>'
+        + '<dt>근무 시간</dt><dd>0시간</dd>'
+        + '<dt>야간수당</dt><dd>0원</dd>'
+        + '<dt>주휴수당</dt><dd>0원</dd>'
+        + '<dt>지급액</dt><dd>0원</dd></dl>'
+        + '<div class="ec-foot">교대 완료 08:13 · 근무 기록 없음</div>'
+        + '</div>';
+      return endingFrame(ENDINGS.I, inner, { hint: ENDINGS.I.hint });
+    }
+  },
+  J: {
+    code:'ENDING · J', name:'폐기 완료', tag:'재고 조사표',
+    kicker:'ENDING J — 재고 조사표', title:'폐기 완료',
+    hint:'06:05, 상품명에 내 이름이 뜬 도시락을 폐기함에 넣는다.',
+    lines: function(){
+      return [
+        '도시락을 폐기함에 넣고 뚜껑을 닫는다. 스캐너가 한 번 더 삐— 하고 울린다.',
+        '06:15. 카운터에 붙어 있던 재고 조사표가 한 장 더 내려온다. 맨 아래 줄에 오늘 날짜와 내 이름이 있다.',
+        '성명 옆 칸 — 폐기 완료. 수량 1. 처리자 본인.',
+        '다음 날, 야간 근무표에 내 칸이 비어 있다. 출근 기록도 남지 않는다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard">'
+        + '<div class="ec-head">재고 조사표 · 06:00 폐기분</div>'
+        + '<dl><dt>품명</dt><dd>제육 도시락</dd>'
+        + '<dt>성명</dt><dd>이다현</dd>'
+        + '<dt>상태</dt><dd>폐기 완료</dd>'
+        + '<dt>처리자</dt><dd>본인</dd></dl>'
+        + '<div class="ec-foot">다음 날 출근 기록 — 없음</div>'
+        + '</div>';
+      return endingFrame(ENDINGS.J, inner, { hint: ENDINGS.J.hint });
+    }
+  },
+  K: {
+    code:'ENDING · K', name:'사용료 0원', tag:'전자레인지',
+    kicker:'ENDING K — 사용료 0원', title:'사용료 0원',
+    hint:'06:10, 전자레인지 종료음이 세 번째로 울릴 때 문을 연다.',
+    lines: function(){
+      return [
+        '세 번째 소리에 문을 연다. 전자레인지 안은 비어 있다. 돌아가는 판도, 김이 서린 것도 없다.',
+        '문을 닫으려는데 안쪽 벽에서 손톱으로 긁는 소리가 한 번 들린다. 문을 닫자 멈춘다.',
+        '카운터에서 포스기가 혼자 영수증을 뽑는다.',
+        '전자레인지 사용료 0원 — 결제 완료. 승인 번호 0000. 결제자: 이다현.',
+        '0원짜리 결제였다. 누군가 내 이름으로 계산을 마쳤다.'
+      ];
+    },
+    html: function(){
+      var inner = '<div class="ecard">'
+        + '<div class="ec-head">결제 영수증 · 06:10</div>'
+        + '<dl><dt>품명</dt><dd>전자레인지 사용료</dd>'
+        + '<dt>금액</dt><dd>0원</dd>'
+        + '<dt>결제</dt><dd>승인 완료</dd>'
+        + '<dt>결제자</dt><dd>이다현</dd></dl>'
+        + '<div class="ec-foot">승인 번호 0000 · 문을 연 사람 본인</div>'
+        + '</div>';
+      return endingFrame(ENDINGS.K, inner, { hint: ENDINGS.K.hint });
+    }
+  },
+  H: {
+    code:'HIDDEN · H', name:'공포 실격', tag:'히든 엔딩',
+    kicker:'HIDDEN ENDING — 공포 실격', title:'공포 실격',
+    hint:'어떤 선택들은 공포 게임의 예절을 모릅니다.',
+    lines: function(){ return []; },
+    html: function(){
+      var h = '<div class="ending is-h">';
+      h += '<div class="scene-kicker">HIDDEN ENDING — 공포 실격</div>';
+      h += '<h2 class="scene-title">공포 실격</h2>';
+      h += '<div class="scene-body">'
+        + '<p>전자레인지가 1분 30초를 센다. 도시락 뚜껑 안쪽에 작은 글씨가 보인다. <b>‘전자레인지 금지’</b>.</p>'
+        + '<p>그리고, 어디선가 이런 소리가 들린다.</p>'
+        + '</div>';
+      h += '<div class="disqual">“수칙도 안 읽고, 냉장고도 안 세고, 일단 폐기 도시락부터 돌려 드셨습니다. 님은 공포를 즐길 자격이 없습니다. 꺼지세요.”</div>';
+      h += '<button class="choice single" type="button" id="btnQuitH"><span class="ct"><b>네, 꺼질게요</b></span></button>';
+      h += '<p class="dex-line">히든 엔딩 H · 공포 실격 — 도감에 몰래 기록했다.</p>';
+      h += '</div>';
+      return h;
+    }
+  }
+};
+var DEX_ORDER = ['true','A','B','C','D','E','F','G','I','J','K'];
+
+/* ══════════ 유틸 ══════════ */
+function clues3(st){ st = st || state; return CLUE_IDS.every(function(id){ return st.items.indexOf(id) !== -1; }); }
+function clueCount(){ return CLUE_IDS.filter(function(id){ return state.items.indexOf(id) !== -1; }).length; }
+function checkClues(){
+  var list = CLUE_IDS.map(function(id){ return { name: CLUE_NAMES[id], ok: state.items.indexOf(id) !== -1 }; });
+  return { list: list, count: list.filter(function(x){ return x.ok; }).length };
+}
+function mainDexCount(){
+  return DEX_ORDER.filter(function(id){ return state.endings.indexOf(id) !== -1; }).length;
+}
+function resolveAB(st){ st = st || state; return (st.flags.paid500 || st.flags.wrote500) ? 'B' : 'A'; }
+function minOf(t){ var p = t.split(':'); return parseInt(p[0],10) * 60 + parseInt(p[1],10); }
+function clockOf(t){ return minOf(t) * 60 + 13 * 60; }
+function choicesOf(def){ return typeof def.choices === 'function' ? def.choices(state) : (def.choices || []); }
+
+/* ══════════ 저장/기록 ══════════ */
+function addEnding(id){
+  if (state.endings.indexOf(id) === -1) {
+    state.endings.push(id);
+    lsSet(KEY_E, JSON.stringify(state.endings));
+  }
+}
+function incRuns(){
+  state.runs = (state.runs || 0) + 1;
+  lsSet(KEY_RUNS, String(state.runs));
+}
+function markRules(list){
+  if (!list) return;
+  list.forEach(function(n){
+    if (state.knownRules.indexOf(n) === -1) state.knownRules.push(n);
+  });
+  state.knownRules.sort(function(a,b){ return a - b; });
+}
+function markHidden(list){
+  if (!list) return;
+  list.forEach(function(id){
+    if (state.hiddenKnown.indexOf(id) === -1){
+      state.hiddenKnown.push(id);
+      var hr = hiddenRule(id);
+      if (hr) toast('숨은 수칙 확인 · ' + hr.label, 'pos');
+    }
+  });
+}
+function addItem(id){
+  if (!ITEMS[id]) return;
+  if (state.items.indexOf(id) === -1) {
+    state.items.push(id);
+    var it = ITEMS[id];
+    toast('획득 · ' + it.name + (it.clue ? ' [단서]' : ''), it.clue ? 'pos' : '');
+  }
+}
+
+/* ══════════ 토스트 ══════════ */
+function toast(text, cls){
+  var box = $('toasts'); if (!box) return;
+  var el = document.createElement('div');
+  el.className = 'toast' + (cls ? ' ' + cls : '');
+  el.textContent = text;
+  box.appendChild(el);
+  while (box.children.length > 3 && box.firstChild) box.removeChild(box.firstChild);
+  setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 2400);
+}
+
+/* ══════════ 효과 ══════════ */
+function applyEff(fx){
+  if (!fx) return;
+  if (fx.m){ state.mental = clamp(state.mental + fx.m); toast('정신력 ' + (fx.m > 0 ? '+' : '') + fx.m, fx.m < 0 ? 'neg' : 'pos'); }
+  if (fx.st){ state.stamina = clamp(state.stamina + fx.st); toast('체력 ' + (fx.st > 0 ? '+' : '') + fx.st, fx.st < 0 ? 'neg' : 'pos'); }
+  if (fx.full){ state.mental = 100; state.stamina = 100; toast('정신력·체력 최대 회복', 'pos'); }
+  if (fx.half){ state.mental = Math.max(5, Math.floor(state.mental / 2)); state.stamina = Math.max(5, Math.floor(state.stamina / 2)); toast('정신력·체력 절반', 'neg'); }
+  if (fx.item) addItem(fx.item);
+  if (fx.flag) state.flags[fx.flag] = true;
+  if (fx.gag) state.gag = (state.gag || 0) + fx.gag;
+  if (fx.note) state.pendingNote = fx.note;
+}
+
+/* ══════════ 소리 ══════════ */
+var AC = null, masterGain = null, humNodes = [], soundOn = false;
+function ensureAudio(){
+  if (AC) return true;
+  var Ctor = window.AudioContext || window.webkitAudioContext;
+  if (!Ctor) return false;
+  try { AC = new Ctor(); } catch(e){ AC = null; return false; }
+  masterGain = AC.createGain(); masterGain.gain.value = 0.9; masterGain.connect(AC.destination);
+  return true;
+}
+function stopHum(){
+  humNodes.forEach(function(n){ try{ if (n.stop) n.stop(); else if (n.disconnect) n.disconnect(); }catch(e){} });
+  humNodes = [];
+}
+function startHum(){
+  if (!AC) return;
+  stopHum();
+  try {
+    var g = AC.createGain(); g.gain.value = 0.0001; g.connect(masterGain);
+    var o1 = AC.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 120;
+    var o2 = AC.createOscillator(); o2.type = 'triangle'; o2.frequency.value = 240;
+    var o3 = AC.createOscillator(); o3.type = 'sine'; o3.frequency.value = 360;
+    var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 620;
+    var g2 = AC.createGain(); g2.gain.value = 0.45;
+    var g3 = AC.createGain(); g3.gain.value = 0.18;
+    var lfo = AC.createOscillator(); lfo.frequency.value = 0.25;
+    var lfoG = AC.createGain(); lfoG.gain.value = 0.03;
+    o1.connect(lp); o2.connect(g2); g2.connect(lp); o3.connect(g3); g3.connect(lp);
+    lp.connect(g);
+    lfo.connect(lfoG); lfoG.connect(g.gain);
+    g.gain.setTargetAtTime(0.085, AC.currentTime, 0.4);
+    o1.start(); o2.start(); o3.start(); lfo.start();
+    humNodes = [o1, o2, o3, lfo, lp, g, g2, g3];
+  } catch(e){}
+}
+function tone(freq, dur, type, gv, when){
+  try {
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.exponentialRampToValueAtTime(gv, when + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+    o.connect(g); g.connect(masterGain);
+    o.start(when); o.stop(when + dur + 0.05);
+  } catch(e){}
+}
+function sfx(kind){
+  if (!soundOn || !AC) return;
+  try { if (AC.state === 'suspended' && AC.resume) AC.resume(); } catch(e){}
+  var t = AC.currentTime;
+  if (kind === 'bell'){ tone(1046, 0.55, 'sine', 0.28, t); tone(1318, 0.7, 'sine', 0.24, t + 0.14); tone(2092, 0.4, 'triangle', 0.09, t + 0.02); }
+  else if (kind === 'knock'){ tone(185, 0.11, 'triangle', 0.42, t); tone(140, 0.13, 'sine', 0.38, t + 0.22); tone(175, 0.11, 'triangle', 0.36, t + 0.46); }
+  else if (kind === 'sting'){
+    try {
+      var o = AC.createOscillator(), g = AC.createGain();
+      var lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+      o.type = 'sawtooth';
+      o.frequency.setValueAtTime(220, t);
+      o.frequency.exponentialRampToValueAtTime(82, t + 1.3);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.45);
+      o.connect(lp); lp.connect(g); g.connect(masterGain); o.start(t); o.stop(t + 1.55);
+    } catch(e){}
+  }
+  else if (kind === 'click'){ tone(640, 0.06, 'triangle', 0.2, t); tone(880, 0.05, 'sine', 0.1, t + 0.03); }
+}
+function toggleSound(){
+  soundOn = !soundOn;
+  if (soundOn){
+    if (!ensureAudio()){ soundOn = false; toast('이 기기에서는 소리를 낼 수 없어요.', 'neg'); render(); return; }
+    var playNow = function(){ startHum(); sfx('bell'); };
+    try {
+      if (AC.state === 'suspended' && AC.resume){
+        AC.resume().then(playNow, playNow);
+      } else { playNow(); }
+    } catch(e){ playNow(); }
+  } else { stopHum(); }
+  render();
+}
+
+/* ══════════ 장면 전환 ══════════ */
+var SCENE_SFX = { s0340:'bell', s0630:'bell', s0505:'knock', s0725:'knock', s0730_ask:'knock' };
+
+function enterScene(id){
+  var def = SCENES[id];
+  if (!def) return;
+  // 시간 경과 / 피로
+  if (def.time){
+    if (state.runTime && (minOf(def.time) - minOf(state.runTime)) >= 20){
+      state.mental = clamp(state.mental - 5);
+      state.stamina = clamp(state.stamina - 8);
+      toast('경과 피로 · 정신력 -5 · 체력 -8', 'neg');
+    }
+    if (!state.runTime || minOf(def.time) >= minOf(state.runTime)) state.runTime = def.time;
+    var t = clockOf(def.time);
+    if (t > state.cctvSec) state.cctvSec = t;
+  }
+  if (def.rules) markRules(def.rules);
+  if (def.hrules) markHidden(def.hrules);
+  if (def.cust !== undefined) state.customers = def.cust;
+  state.scene = id;
+  state.altShown = false;
+
+  // 07:25 이름 찍기 50/50
+  if (id === 's0725_name' && !state.flags.nameRolled){
+    state.flags.nameRolled = true;
+    if (Math.random() < 0.5){
+      state.rollResult = 'heal';
+      state.mental = 100; state.stamina = 100;
+      toast('정신력·체력 최대 회복', 'pos');
+    } else {
+      state.rollResult = 'cut';
+      state.mental = Math.max(5, Math.floor(state.mental / 2));
+      state.stamina = Math.max(5, Math.floor(state.stamina / 2));
+      toast('정신력·체력 절반', 'neg');
+    }
+  }
+
+  if (state.mental <= 0 || state.stamina <= 0) return reachEnding('G');
+  if (SCENE_SFX[id]) sfx(SCENE_SFX[id]);
+  render();
+  scrollToScene();
+}
+
+function reachEnding(id){
+  state.ending = id;
+  state.scene = null;
+  addEnding(id);
+  sfx('sting');
+  render();
+  scrollToScene();
+}
+
+function choose(i){
+  if (state.ending) return;
+  var def = SCENES[state.scene]; if (!def) return;
+  var cs = choicesOf(def);
+  var c = cs[i];
+  if (!c || c.disabled) return;
+  state.choiceCount++;
+  if (!state.started){ state.started = true; incRuns(); }
+  sfx('click');
+  applyEff(c.eff);
+  if (state.mental <= 0 || state.stamina <= 0) return reachEnding('G');
+  var nxt = c.next;
+  if ((state.gag || 0) >= 3 && nxt && nxt.charAt(0) !== '@') nxt = '@H';
+  if (!nxt) return render();
+  if (nxt.charAt(0) === '@') return reachEnding(nxt.slice(1));
+  enterScene(nxt);
+}
+
+function resetToStart(){
+  var keepE = state.endings.slice();
+  var keepRuns = state.runs;
+  var keepR7 = lsGet(KEY_R7);
+  state = freshState();
+  state.endings = keepE;
+  state.runs = keepRuns;
+  state.savedRule7 = keepR7 || '';
+  render();
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ══════════ 렌더 ══════════ */
+function paintClock(){
+  var s = ((state.cctvSec % 86400) + 86400) % 86400;
+  var hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ss = s % 60;
+  function p(n){ return n < 10 ? '0' + n : '' + n; }
+  var el = $('cctvClock'); if (el) el.textContent = p(hh) + ':' + p(mm) + ':' + p(ss);
+}
+
+function setCam(def){
+  var img = $('camImg');
+  img.src = 'img/' + def.cam + '.webp';
+  img.alt = def.altText || (def.loc || '') + ' — CCTV CAM 02';
+  var btn = $('btnAlt');
+  if (def.camAlt){ btn.hidden = false; btn.textContent = '다른 각도 보기 · CAM 01'; }
+  else { btn.hidden = true; }
+}
+
+function render(){
+  $('rulesCount').textContent = state.knownRules.length + '/6';
+  $('hiddenCount').textContent = state.hiddenKnown.length + '/3';
+  $('dexCount').textContent = mainDexCount() + '/' + DEX_ORDER.length;
+  var sb = $('btnSound');
+  sb.textContent = soundOn ? '소리 끄기' : '소리 켜기';
+  sb.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+
+  $('valM').textContent = state.mental;
+  $('valS').textContent = state.stamina;
+  $('barM').style.width = state.mental + '%';
+  $('barS').style.width = state.stamina + '%';
+  $('barMBox').classList.toggle('low', state.mental < 25);
+  $('barSBox').classList.toggle('low', state.stamina < 25);
+
+  $('invCount').textContent = state.items.length + '개';
+  $('clueTxt').textContent = '단서 ' + clueCount() + '/3';
+
+  if (state.ending) renderEnding(state.ending);
+  else renderScene();
+  paintClock();
+}
+
+function memoHTML(){
+  var all = clues3();
+  var c = checkClues();
+  var h = '<div class="cluecard">'
+    + '<div class="doc-kick">주머니 속 단서 — ' + c.count + ' / 3</div>'
+    + '<ul class="clue-list">'
+    + c.list.map(function(x){ return '<li class="' + (x.ok ? 'ok' : 'no') + '"><span>' + x.name + '</span><b>' + (x.ok ? '확보' : '없음') + '</b></li>'; }).join('')
+    + '</ul>'
+    + '<p class="pencil">' + (all ? '세 가지가 한 줄로 맞춰진다. 빈 줄이 열린다.' : '모자란 단서가 있으면 메모장의 빈 줄은 열리지 않는다.') + '</p>'
+    + '</div>';
+  if (all){
+    h += '<div class="memo-box">'
+      + '<label class="memo-label" for="rule7Input">7번 수칙 — 휴대폰 메모장</label>'
+      + '<textarea id="rule7Input" class="memo-input" rows="3" maxlength="140" placeholder="7. ..."></textarea>'
+      + '<div id="rule7Err" class="memo-err" hidden>빈 줄은 열리지 않는다. 한 줄이라도 적어야 한다.</div>'
+      + '<div class="memo-actions">'
+      + '<button id="btnSave7" class="btn-primary" type="button">저장하고 퇴근한다</button>'
+      + '<button id="btnSkip7" class="btn-ghost" type="button">메모장을 닫고 집으로 간다</button>'
+      + '</div></div>';
+  }
+  return h;
+}
+
+function renderScene(){
+  var def = SCENES[state.scene]; if (!def) return;
+  setCam(def);
+  $('custBadge').textContent = '손님 ' + state.customers + '명';
+  $('custBadge').classList.toggle('one', state.customers > 0);
+  $('locBadge').textContent = def.loc || '';
+
+  var title = (typeof def.title === 'function') ? def.title(state) : def.title;
+  var bodyArr = (typeof def.body === 'function' ? def.body(state) : def.body) || [];
+  var h = '';
+  h += '<div class="scene-kicker">' + def.kicker + '</div>';
+  h += '<h2 class="scene-title">' + title + '</h2>';
+  if (state.pendingNote){ h += '<div class="note-banner">' + state.pendingNote + '</div>'; state.pendingNote = null; }
+  h += '<div class="scene-body">' + bodyArr.map(function(t){ return /^<(div|table|ul|ol|section)/.test(t) ? t : '<p>' + t + '</p>'; }).join('') + '</div>';
+  if (def.extra) h += def.extra(state);
+
+  var docs = (typeof def.docs === 'function' ? def.docs(state) : def.docs) || [];
+  if (docs.length){
+    h += '<div class="doc-chips">' + docs.map(function(d){
+      return '<button class="doc-chip" type="button" data-doc="' + d + '">' + DOCS[d].title + ' 보기</button>';
+    }).join('') + '</div>';
+  }
+
+  var cs = choicesOf(def);
+  if (cs.length){
+    h += '<div class="choices">' + cs.map(function(c, i){
+      return '<button class="choice" type="button" data-i="' + i + '"' + (c.disabled ? ' disabled' : '') + '>'
+        + '<span class="num">' + (i + 1) + '</span>'
+        + '<span class="ct"><b>' + c.t + '</b>' + (c.d ? '<em>' + c.d + '</em>' : '') + '</span>'
+        + '</button>';
+    }).join('') + '</div>';
+  }
+  if (def.custom === 'memo') h += memoHTML();
+
+  $('scene').innerHTML = h;
+  $('kbdHint').textContent = cs.length ? ('숫자 키 1–' + cs.length + '로도 선택할 수 있어요.') : '';
+  if (def.custom === 'memo') bindMemo();
+}
+
+function bindMemo(){
+  var ta = document.getElementById('rule7Input'); if (!ta) return;
+  var save = document.getElementById('btnSave7');
+  var skip = document.getElementById('btnSkip7');
+  if (save) save.addEventListener('click', function(){
+    var raw = ta.value.trim().replace(/\s+/g, ' ');
+    raw = raw.replace(/^7\s*[.)]\s*/, '').replace(/^7\s*번\s*수칙\s*[:：-]?\s*/, '').trim();
+    if (raw.length < 2){
+      var err = document.getElementById('rule7Err'); if (err) err.hidden = false;
+      try { ta.focus(); } catch(e){}
+      return;
+    }
+    if (raw.length > 140) raw = raw.slice(0, 140);
+    state.lastRule7 = raw;
+    state.savedRule7 = raw;
+    lsSet(KEY_R7, raw);
+    reachEnding('true');
+  });
+  if (skip) skip.addEventListener('click', function(){ reachEnding(resolveAB()); });
+}
+
+function renderEnding(id){
+  var e = ENDINGS[id]; if (!e) return;
+  $('scene').innerHTML = e.html(state);
+  $('kbdHint').textContent = '';
+  var again = document.getElementById('btnAgain');
+  if (again) again.addEventListener('click', resetToStart);
+  var quit = document.getElementById('btnQuitH');
+  if (quit) quit.addEventListener('click', resetToStart);
+}
+
+function scrollToScene(){
+  if (!window.matchMedia('(max-width:839px)').matches) return;
+  var left = document.querySelector('.left');
+  var top = document.querySelector('.top');
+  if (!left) return;
+  var y = left.getBoundingClientRect().top + (window.pageYOffset || window.scrollY || 0) - ((top ? top.offsetHeight : 0) + 8);
+  try { window.scrollTo({ top: Math.max(0, y), behavior:'smooth' }); } catch(e){ window.scrollTo(0, Math.max(0, y)); }
+}
+
+/* ══════════ 모달 ══════════ */
+function openOverlay(id){ var el = $(id); if (el) el.hidden = false; }
+function closeOverlay(id){ var el = $(id); if (el) el.hidden = true; }
+
+function openRules(){
+  var h = '<ol class="rules">';
+  RULES.forEach(function(r, i){
+    h += '<li' + (i === 5 ? ' class="polite"' : '') + '><span class="rn">' + (i + 1) + '</span><span>' + r + '</span></li>';
+  });
+  h += '</ol>';
+  h += '<p class="polite-note">1~5번은 급하게 갈긴 반말. 6번만 유독 친절한 존댓말이다. — 찢어진 메모에 적힌 대로.</p>';
+  if (state.savedRule7){
+    h += '<div class="rule7-note"><span class="r7-cap">내가 쓴 7번 수칙</span><p>7. ' + esc(state.savedRule7) + '</p></div>';
+  }
+  h += '<div class="hr-sec">'
+    + '<div class="hr-head"><span class="hr-title">숨은 수칙</span><span class="hr-count">' + state.hiddenKnown.length + ' / ' + HIDDEN_RULES.length + '</span></div>'
+    + '<p class="polite-note">찢어진 메모에는 없는 수칙. 점포 곳곳에 붙은 쪽지를 본 것만 적힌다.</p>'
+    + '<ol class="rules">' + HIDDEN_RULES.map(function(hr){
+      var known = state.hiddenKnown.indexOf(hr.id) !== -1;
+      return '<li class="hr' + (known ? '' : ' locked') + '"><span class="rn">' + hr.label + '</span><span>' + (known ? hr.text : '??? — 아직 못 본 쪽지.') + '</span></li>';
+    }).join('') + '</ol>'
+    + '</div>';
+  $('rulesBody').innerHTML = h;
+  openOverlay('ovRules');
+}
+
+function openInv(){
+  var h = '';
+  if (!state.items.length){
+    h = '<div class="inv-empty">아직 아무것도 없다.</div>';
+  } else {
+    h = '<div class="inv-grid">' + state.items.map(function(id){
+      var it = ITEMS[id];
+      return '<button class="inv-item' + (it.clue ? ' clue' : '') + '" type="button" data-item="' + id + '">'
+        + '<span>' + it.name + '</span><small>' + (it.clue ? '단서 · 눌러서 보기' : '기록 · 눌러서 보기') + '</small></button>';
+    }).join('') + '</div>';
+  }
+  $('invBody').innerHTML = h;
+  openOverlay('ovInv');
+}
+
+function openDex(){
+  var h = '<div class="dex-grid">';
+  DEX_ORDER.forEach(function(id){
+    var e = ENDINGS[id];
+    var un = state.endings.indexOf(id) !== -1;
+    h += '<div class="dex-card' + (un ? '' : ' locked') + '">'
+      + '<div class="dx-id">' + e.code + '</div>'
+      + '<div class="dx-name">' + (un ? e.name : '???') + '</div>'
+      + '<div class="dx-hint">' + (un ? e.tag : e.hint) + '</div>'
+      + '</div>';
+  });
+  var hun = state.endings.indexOf('H') !== -1;
+  h += '<div class="dex-card hidden-ending' + (hun ? '' : ' locked') + '">'
+    + '<div class="dx-id">HIDDEN · H</div>'
+    + '<div class="dx-name">' + (hun ? '공포 실격' : '???') + '</div>'
+    + '<div class="dx-hint">' + (hun ? '폐기 도시락을 데워 먹으면…' : ENDINGS.H.hint) + '</div>'
+    + '</div>';
+  h += '</div>';
+  h += '<div class="dex-foot">지금까지 본 엔딩 ' + mainDexCount() + '/' + DEX_ORDER.length + ' · 히든 ' + (hun ? '발견' : '미발견') + ' · 플레이 ' + state.runs + '회';
+  if (state.savedRule7) h += '<br>벽에 붙은 내 7번 수칙 — “7. ' + esc(state.savedRule7) + '”';
+  h += '</div>';
+  $('dexBody').innerHTML = h;
+  openOverlay('ovDex');
+}
+
+function openDoc(docId){
+  var d = DOCS[docId]; if (!d) return;
+  $('docTitle').textContent = d.title;
+  $('docBody').innerHTML = d.html();
+  openOverlay('ovDoc');
+}
+
+/* ══════════ 이벤트 ══════════ */
+$('scene').addEventListener('click', function(e){
+  var t = e.target;
+  var cb = t.closest ? t.closest('.choice') : null;
+  if (cb && !cb.disabled){ choose(parseInt(cb.getAttribute('data-i'), 10)); return; }
+  var dc = t.closest ? t.closest('.doc-chip') : null;
+  if (dc){ openDoc(dc.getAttribute('data-doc')); }
+});
+
+$('invBody').addEventListener('click', function(e){
+  var t = e.target;
+  var it = t.closest ? t.closest('.inv-item') : null;
+  if (!it) return;
+  var id = it.getAttribute('data-item');
+  closeOverlay('ovInv');
+  if (ITEMS[id] && ITEMS[id].doc) openDoc(ITEMS[id].doc);
+});
+
+$('btnAlt').addEventListener('click', function(){
+  if (state.ending) return;
+  var def = SCENES[state.scene]; if (!def || !def.camAlt) return;
+  state.altShown = !state.altShown;
+  $('camImg').src = 'img/' + (state.altShown ? def.camAlt : def.cam) + '.webp';
+  this.textContent = state.altShown ? '원래 화면 보기 · CAM 02' : '다른 각도 보기 · CAM 01';
+});
+
+$('btnSound').addEventListener('click', toggleSound);
+$('btnRules').addEventListener('click', openRules);
+$('btnDex').addEventListener('click', openDex);
+$('btnInv').addEventListener('click', openInv);
+$('btnReset').addEventListener('click', function(){ openOverlay('ovConfirm'); });
+$('btnResetYes').addEventListener('click', function(){ closeOverlay('ovConfirm'); resetToStart(); });
+
+Array.prototype.forEach.call(document.querySelectorAll('.overlay'), function(ov){
+  ov.addEventListener('click', function(e){
+    if (e.target === ov || (e.target.closest && e.target.closest('[data-close]'))) ov.hidden = true;
+  });
+});
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape'){
+    Array.prototype.forEach.call(document.querySelectorAll('.overlay'), function(ov){ ov.hidden = true; });
+    return;
+  }
+  var open = document.querySelector('.overlay:not([hidden])');
+  if (open) return;
+  if (state.ending) return;
+  var tag = (e.target && e.target.tagName) || '';
+  if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+  var n = parseInt(e.key, 10);
+  if (n >= 1 && n <= 9){
+    var btn = document.querySelector('#scene .choice[data-i="' + (n - 1) + '"]');
+    if (btn && !btn.disabled){ e.preventDefault(); choose(n - 1); }
+  }
+});
+
+/* ══════════ 공유 ══════════ */
+var SHARE_URL = 'https://minami02031-beep.github.io/five-hours-to-shift/';
+function shareFallbackCopy(){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = SHARE_URL;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, SHARE_URL.length);
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    toast(ok ? '링크를 복사했어요' : '주소창의 주소를 복사해 주세요', ok ? 'pos' : 'neg');
+  } catch(e){ toast('주소창의 주소를 복사해 주세요', 'neg'); }
+}
+function shareGame(){
+  if (navigator.share){
+    try {
+      navigator.share({
+        title: '교대까지 다섯 시간 — 편의점 야간 근무 괴담',
+        text: '새벽 2시부터 7시까지, 수칙을 어기면 교대는 오지 않습니다. 엔딩 11종 + 히든 H.',
+        url: SHARE_URL
+      }).catch(function(){});
+      return;
+    } catch(e){}
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(SHARE_URL).then(function(){ toast('링크를 복사했어요', 'pos'); }, shareFallbackCopy);
+  } else shareFallbackCopy();
+}
+$('btnShare').addEventListener('click', shareGame);
+
+/* ══════════ 시작 (로드 시 저장 키를 쓰지 않는다) ══════════ */
+state.endings = readEndings();
+state.runs = readRuns();
+state.savedRule7 = lsGet(KEY_R7) || '';
+render();
+setInterval(function(){ state.cctvSec++; paintClock(); }, 1000);
+
+/* 테스트/디버그용 노출 */
+window.__fiveHours = {
+  get state(){ return state; },
+  choose: choose,
+  enterScene: enterScene,
+  reachEnding: reachEnding,
+  resetToStart: resetToStart,
+  openRules: openRules,
+  openInv: openInv,
+  openDex: openDex,
+  openDoc: openDoc,
+  SCENES: SCENES,
+  ENDINGS: ENDINGS,
+  DOCS: DOCS,
+  HIDDEN_RULES: HIDDEN_RULES
+};
+})();
+</script>
+</body>
+</html>
